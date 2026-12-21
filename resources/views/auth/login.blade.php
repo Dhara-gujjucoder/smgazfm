@@ -71,7 +71,7 @@
 
         @include('auth.hub.partials.help-card')
         
-        <div class="employee-communication">
+        {{-- <div class="employee-communication">
           <div class="emp-comm-head">
             <h3 class="emp-comm-title">Employee Communication Center</h3>
             <p class="emp-comm-sub">See it. Say it. Improve it.</p>
@@ -84,7 +84,7 @@
           <button type="button" class="btn-red w-100 emp-comm-btn py-2" data-bs-toggle="modal" data-bs-target="#employeeCommunicationModal">
             Open Employee Communication
           </button>
-        </div>
+        </div> --}}
       </div>
 
     </div>
