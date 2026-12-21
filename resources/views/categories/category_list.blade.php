@@ -31,29 +31,19 @@
                      <div class="com-down-col">
                          <!-- <i class="ti ti-users"></i> -->
                          <!-- <div class="com-text"> -->
-                        <b>{{ $category->courses()->where('publish', 1)
-                            ->withCount('group_enroll')
-                            ->get()
-                            ->sum('group_enroll_count') }}
-                            {{-- {{ $category->groups()->when(auth()->user()->hasRole('manager'), function ($query) {
+                        <b>{{ $category->groups()->when(auth()->user()->hasRole('manager'), function ($query) {
                                     $query->whereIn('groups.id', auth()->user()->group_managers->pluck('id'));
-                                })->count() }} --}}
-                            </b><span>Groups</span>
+                                })->count() }}</b><span>Groups</span>
                             <!-- </div> -->
                      </div>
                      <div class="com-down-col">
                          <!-- <i class="ti ti-user"></i> -->
                          <!-- <div class="com-text"> -->
-                            <b>{{ $category->courses()->where('publish', 1)
-                                ->withCount('enrollments')
-                                ->get()
-                                ->sum('enrollments_count') }}
-                             {{-- {{ $category->learners()->when(auth()->user()->hasRole('manager'), function ($query) {
-                                     $query->whereHas('groups', function ($q) {
-                                         $q->whereIn('groups.id', auth()->user()->group_managers->pluck('id'));
-                                     });
-                                 })->where('status', 1)->count() }} --}}
-                            </b><span>Learners</span>
+                            <b>{{ $category->learners()->when(auth()->user()->hasRole('manager'), function ($query) {
+                                    $query->whereHas('groups', function ($q) {
+                                        $q->whereIn('groups.id', auth()->user()->group_managers->pluck('id'));
+                                    });
+                                })->where('status', 1)->count() }}</b><span>Learners</span>
                         <!-- </div> -->
                      </div>
                  </div>

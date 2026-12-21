@@ -961,3 +961,23 @@ if (!function_exists('category_type_suffix')) {
         return ' (' . category_type_label($type) . ')';
     }
 }
+
+if (!function_exists('learner_has_category_type')) {
+    function learner_has_category_type($learnerId, $type)
+    {
+        return \App\Models\Category::from('categories_master as cm')
+            ->join('category_connection as cc', 'cm.id', '=', 'cc.category_id')
+            ->leftJoin('group_users as lgm', function ($join) {
+                $join->on('cc.ref_id', '=', 'lgm.group_id')
+                    ->where('cc.ref_type', '=', 2);
+            })
+            ->where('cm.type', (int) $type)
+            ->where(function ($query) use ($learnerId) {
+                $query->where(function ($q) use ($learnerId) {
+                    $q->where('cc.ref_type', 3)
+                        ->where('cc.ref_id', $learnerId);
+                })->orWhere('lgm.user_id', $learnerId);
+            })
+            ->exists();
+    }
+}

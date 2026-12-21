@@ -12,6 +12,10 @@ class CategoryController extends Controller
 
     public function index()
     {
+        if (!learner_has_category_type(auth()->id(), 0)) {
+            abort(403);
+        }
+
         $learner = User::find(auth()->id());
         $learnerId = $learner->id;
         $data = [
@@ -55,6 +59,10 @@ class CategoryController extends Controller
     public function show($categoryId)
     {
         $category = Category::findOrFail($categoryId);
+        if ((int) $category->type !== 0 || !learner_has_category_type(auth()->id(), 0)) {
+            abort(403);
+        }
+
         $learner = User::find(auth()->id());
         $learnerId = $learner->id;
         $query = $category->courses()->when(request('search'), function ($query) {

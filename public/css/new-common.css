@@ -2071,6 +2071,7 @@ button.table-sm-btn.purplebg,
 }
 .bluebg {
     background-color: var(--secondary-color);
+    color: var(--primary-color) !important;
 }
 .darkgraybg {
     background-color: var(--darkgray-color);
@@ -8561,8 +8562,9 @@ button.close-hide-section:hover{background-color: #cf2a39;}
 }
 .asarco-certificated .asarco-signatory-block .asarco-upload-signature,
 .modal-footer .table-sm-btn.redbg {
-    background: linear-gradient(135deg, #f1273a, #d91429);
+    background: var(--secondary-color);
     border-color: transparent;
+    color: var(--primary-color);
 }
 .asarco-certificated .asarco-signatory-block .asarco-upload-signature:hover,
 .modal-footer .table-sm-btn.redbg:hover {

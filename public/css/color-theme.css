@@ -3,14 +3,14 @@
   /* primary similar colors */ 
   /*--primary-color: #0b1220;  /* side bar and used this in save buttons of forms, learner box area color */
  /* --navebar-hover-color: #8f5c00; /* on hover side bar menu */
-  /*--secondary-color: #1f365c; /* most of used in Add new button, paginations , table title of Scrom Report(inner table) */  
+  /*--secondary-color: #ffb536; /* most of used in Add new button, paginations , table title of Scrom Report(inner table) */  
   /*--tabletr-color: #f4f7fb; /* table tr background color */  
   /*--secondary-font: #1f365c; /* most of used in font color of table title, pagination, and side bar menu */
 
    /* primary similar colors */ 
    --primary-color: #0b1220;  
    --navebar-hover-color: #8f5c00;
-   --secondary-color: #1f365c;
+   --secondary-color: #ffb536;
    --tabletr-color: #f4f7fb; 
    --secondary-font: #1f365c;
 
@@ -30,7 +30,7 @@
   /* Example theme colors
   --primary-color: #0b1220; 
   --navebar-hover-color: #8f5c00;
-  --secondary-color: #1f365c;
+  --secondary-color: #ffb536;
   --tabletr-color: #f4f7fb;
   --secondary-font: #1f365c;
 /*End Example theme colors */ 

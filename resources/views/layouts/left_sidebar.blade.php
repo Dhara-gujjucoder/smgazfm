@@ -169,18 +169,24 @@
                                     <i class="ti ti-school"></i> All Courses
                                 </a>
                             @elseif(auth()->user()->hasRole('learner'))
-                                <a class="nav-link {{ $isCategories ? 'active' : '' }}"
-                                    href="{{ route('learner.categories.index') }}">
-                                    <i class="ti {{ category_type_icon(0) }}"></i>Security
-                                </a>
-                                <a class="nav-link {{ $isJanitorialCategories ? 'active' : '' }}"
-                                    href="{{ route('learner.janitorial_categories.index') }}">
-                                    <i class="ti {{ category_type_icon(2) }}"></i>Janitorial
-                                </a>
-                                <a class="nav-link {{ $isCPDCategories ? 'active' : '' }}"
-                                    href="{{ route('learner.cpd_categories.index') }}">
-                                    <i class="ti {{ category_type_icon(1) }}"></i>Professional Development
-                                </a>
+                                @if (learner_has_category_type(auth()->id(), 0))
+                                    <a class="nav-link {{ $isCategories ? 'active' : '' }}"
+                                        href="{{ route('learner.categories.index') }}">
+                                        <i class="ti {{ category_type_icon(0) }}"></i>Security
+                                    </a>
+                                @endif
+                                @if (learner_has_category_type(auth()->id(), 2))
+                                    <a class="nav-link {{ $isJanitorialCategories ? 'active' : '' }}"
+                                        href="{{ route('learner.janitorial_categories.index') }}">
+                                        <i class="ti {{ category_type_icon(2) }}"></i>Janitorial
+                                    </a>
+                                @endif
+                                @if (learner_has_category_type(auth()->id(), 1))
+                                    <a class="nav-link {{ $isCPDCategories ? 'active' : '' }}"
+                                        href="{{ route('learner.cpd_categories.index') }}">
+                                        <i class="ti {{ category_type_icon(1) }}"></i>Professional Development
+                                    </a>
+                                @endif
                                 <a class="nav-link {{ request()->is('learner/learning_path*') ? 'active' : '' }}"
                                     href="{{ route('learner.learning_path.index') }}">
                                     <i class="ti ti-book"></i>My Learning Path
