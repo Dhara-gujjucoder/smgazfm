@@ -1,0 +1,59 @@
+@media (max-width: 1650px) {
+    .file-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+
+@media only screen and (min-width:992px) and (max-width:1199px) {}
+
+@media (max-width: 1024px) {}
+
+@media (max-width: 991px) {
+ 
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+
+    .contact-container {
+        margin-top: 30px;
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .contact-image {
+        width: 36%;
+    }
+
+    .contact-image img {
+        width: 100%;
+    }
+
+    .contact-card form {
+        width: 100%
+    }
+
+    .contact-card {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 575px) {
+    .contact-image {
+        width: 67%;
+    }
+}
+
+@media (max-width: 479px) {}
+
+@media (max-width: 360px) {}
+
+img {
+    max-width: 100%;
+    height: auto;
+}

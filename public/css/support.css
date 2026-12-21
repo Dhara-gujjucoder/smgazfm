@@ -1,0 +1,24 @@
+.contact-container { display: flex; align-items: flex-start; justify-content: flex-start; gap: 40px; padding: 16px; flex-wrap: wrap; border: 1px solid var(--commonborder); background: #fffffff7; border-radius: 16px; box-shadow: 0 6px 18px #19283a06; }
+
+.contact-image { width: 25%; border: 1px solid var(--commonborder); border-radius: 10px; }
+
+.contact-image img { width: 100%; height: auto; max-height: 200px; border-radius: 10px; object-fit: cover; padding: 10px; }
+
+.contact-card { width: 60%; }
+
+.contact-subtext { margin-bottom: 30px; }
+
+.contact-subtext p { margin-bottom: 5px; font-size: 16px; line-height: 24px; }
+
+.contact-label { margin-bottom: 5px; display: flex; font-size: 14px; line-height: 24px; color: var(--primary-font); font-weight: 400; }
+
+.contact-input,
+.contact-textarea { display: flex; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--commonborder, #ccc); background: var(--white-color, #fff); box-shadow: 0 1px 2px 0 rgba(16, 24, 40, .05); color: var(--primary-font, #000); font-size: 16px; width: 100%; margin-bottom: 20px; }
+
+.contact-textarea { resize: vertical; min-height: 174px !important; }
+
+.contact-required { color: red; }
+
+.sumit-cls { display: flex; align-items: center; gap: 20px; justify-content: end; }
+
+.contact-card .error { margin-top: -5px; margin-bottom: 10px; }

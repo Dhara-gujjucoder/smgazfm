@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="shortcut icon" href="{{ getFavicon(get_general_settings()->favicon) ?? asset('images/favicon.png') }}">
+    <title>{{ get_general_settings()->company_name }} - {{ get_general_settings()->tagline }}</title>
+    <link href="{{ asset('css/color-theme.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/scorm/style.css') }}" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header class="header-bg-sec">
+        <div class="header-flex">
+            <div class="header-left-logo-title">
+                <div class="header-logo">
+                    <img src="{{ getCompanylogo(get_general_settings()->company_logo) }}" alt="">
+                </div>
+                <div class="title-dur-due">
+                    <div class="quiz-title">{{ $course->title }}</div>
+                    <div class="dur-due-box">
+                        <div class="com-down-col">
+                            @if ($course->show_estimated_duration && $course->estimated_duration)
+                                @php
+                                    $estimated_duration_hour = explode(':', $course->estimated_duration)[0] ?? '';
+                                    $estimated_duration_min = explode(':', $course->estimated_duration)[1] ?? '';
+                                @endphp
+                                <img src="{{ asset('images/stopwatch-w.svg') }}" alt="">
+                                <span>{{ $estimated_duration_hour . 'hr ' . $estimated_duration_min . 'min' }}</span>
+                                <div class="head-form-icon" data-title="Course duration"><img
+                                        src="{{ asset('images/info-circle-w.svg') }}" alt=""></div>
+                            @endif
+                        </div>
+                        <div class="com-down-col">
+                            @if ($course->due_type)
+                                <img src="{{ asset('images/calendar-time-w.svg') }}" alt="">
+                                @if ($course->due_type == 'date')
+                                    <span>{{ \Carbon\Carbon::parse($course->due_date)->format('d/m/Y') }}</span>
+                                    <div class="head-form-icon" data-title="Due date"><img
+                                            src="{{ asset('images/info-circle-w.svg') }}" alt=""></div>
+                                @elseif ($course->due_type == 'day')
+                                    <span>{{ $course->due_in_days }} Days</span>
+                                    <div class="head-form-icon" data-title="Due days"><img
+                                            src="{{ asset('images/info-circle-w.svg') }}" alt=""></div>
+                                @endif
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right-user-det">
+                {{-- <div class="qz-com-incom">
+                    <div class="les-com-incom comp-less"><strong>5</strong> <span>Lesson Complete</span></div>
+                    <div class="les-com-incom incomp-less"><strong><img src="{{ asset('images/scorm/close-icon.svg')}}"
+                                alt=""></strong> <span>Quiz</span></div>
+                    <div class="les-com-incom comp-less"><strong><img src="{{ asset('images/scorm/check-icon.svg')}}"
+                                alt=""></strong> <span>Quiz</span></div>
+                </div> --}}
+                <div class="user-prog-flex">
+                    <div class="d-flex justify-content-center align-items-center back_button"
+                        style="color: var(--white-font);">
+                        @php
+                            $route = $course->user_course_enrollment?->learning_path_id
+                                ? route('learning-path.learn', $course->user_course_enrollment->learning_path_id)
+                                : route('learner.dashboard');
+                        @endphp
+                        @if (!(auth()->user()->hasRole('admin') || auth()->user()->hasRole('super_admin')))
+                            <a href="{{ $route }}" class="text-white"><i class="ti ti-chevron-left"></i>
+                                Back</a>
+                        @endif
+                    </div>
+                    {{-- <div class="progress-circle">
+                            <svg width="36" height="36">
+                                <circle class="bg" cx="18" cy="18" r="15"></circle>
+                                <circle class="progress" cx="18" cy="18" r="15"></circle>
+                            </svg>
+                            <div class="percentage" id="progress-text">0%</div>
+                        </div> --}}
+                    <!-- <div class="header-pro-photo"><a href="javascript:void(0)"><img
+                                src="{{ asset('images/avatar.png') }}" alt=""></a></div> -->
+                    <div class="header-profile">
+                        <div class="header-pro-photo"><a href="javascript:void(0);"><img
+                                    src="{{ getProfileImage(auth()->user()?->profile_path, auth()->user()?->name) }}"
+                                    alt=""></a></div>
+                        <div class="header-pro-log">
+                            <ul>
+                                <li><a href="{{ route('profile.index') }}"><i class="ti ti-user"></i> Profile</a></li>
+                                <li><a href="{{ route('logout') }}"
+                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i
+                                            class="ti ti-logout"></i> Logout</a></li>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="quiz-section course_fullview_wrapper video">
+        <iframe class=" video_iframe" id="video-id" src=""
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allowfullscreen></iframe>
+    </div>
+
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="{{ asset('js/lzwCompress.js') }}"></script>
+
+    <script>
+        // console.log(decompress('{"v":2,"d":[123,34,112,114,111,103,114,101,115,115,34,58,256,108,263,115,111,110,265,267,34,48,266,256,99,266,49,44,257,281,48,48,283,105,278,276,290,280,58,282,34,289,275,277,275,293,49,125,283,49,292,281,303,34,50,306,294,125,313,304,311,295,297,256,299,279,307,313,323,283,112,266,51,51,313],"cpv":"T0PiPo3g"}'));
+    </script>
+    <script>
+        const savedSuspendData = `{!! $suspend_data !!}`; // JSON-safe
+        var API_1484_11 = {}; // SCORM API
+        let scormData = {}; // Store SCORM data
+        let requiredKeys = [ // List of required SCORM values
+            'cmi.interactions.0.id',
+            'cmi.interactions.0.type',
+            'cmi.interactions.0.learner_response',
+            'cmi.interactions.0.result',
+            'cmi.interactions.0.correct_responses.0.pattern',
+            'cmi.interactions.0.description'
+        ];
+
+        (function($) {
+            $(document).ready(function() {
+                setupScormApi();
+                let video_element = $('#video-id');
+                video_element.attr('src', '{{ $course_url }}');
+
+                // setTimeout(() => {
+                //     var location = API_1484_11.GetValue('cmi.location');
+                //     displayLog("location::::"+location);
+
+                // }, 2000);
+            });
+
+            function setupScormApi() {
+                API_1484_11.Initialize = Initialize;
+                API_1484_11.Commit = Commit;
+                API_1484_11.Terminate = Terminate;
+                API_1484_11.GetValue = GetValue;
+                API_1484_11.SetValue = SetValue;
+                API_1484_11.GetErrorString = GetErrorString;
+                API_1484_11.GetDiagnostic = GetDiagnostic;
+                API_1484_11.GetLastError = GetLastError;
+            }
+
+            function displayLog(textToDisplay) {
+                console.log(textToDisplay);
+            }
+
+            function Initialize(parameter) {
+                displayLog('Initialize ' + parameter);
+                return "true"; // SCORM expects a string "true"
+            }
+
+            function Commit(parameter) {
+                displayLog('Commit: ' + parameter);
+                return "true";
+            }
+
+            function Terminate(parameter) {
+                displayLog('Terminate ' + parameter);
+                return "true";
+            }
+
+            function GetValue(name) {
+                displayLog('GetValue ' + name);
+                if (name === "cmi.suspend_data" && savedSuspendData) {
+                    return savedSuspendData;
+                }
+                return ""; // Return empty string if no value found
+            }
+
+
+            function SetValue(name, value) {
+
+
+
+                if (requiredKeys.includes(name)) {
+                    scormData[name] = value;
+                } else {
+                    if (name === "cmi.suspend_data") {
+                        let progressData = JSON.parse(value);
+                        // let decodedData = decompressLZString(suspendData.cpv);
+                        // console.log(progressData.d);
+                        let decompressed = lzwCompress.unpack(progressData.d);
+                        // console.log(decompressed);
+                        let parsed = JSON.parse(decompressed);
+                        // console.log(parsed);
+                        let progressPercentage = parsed.progress.p;
+                        trackScorm(name, value, progressPercentage);
+                    } else {
+
+                        trackScorm(name, value);
+                    }
+                }
+
+
+                // Check if all required keys are present
+                if (requiredKeys.every(k => scormData.hasOwnProperty(k))) {
+                    // sendScormData(scormData); // Call AJAX once all keys are set
+                    trackScormQuiz(scormData);
+                    scormData = {}; // Reset for next interaction
+                }
+
+
+                if (value == 'completed') {
+                    completeScormCourse('{{ $course->id }}');
+                }
+
+                displayLog('SetValue ' + name + ' = ' + value);
+                return "true";
+            }
+
+            function GetErrorString() {
+                return "No error"; // SCORM requires an error string
+            }
+
+            function GetDiagnostic() {
+                return "No diagnostic info";
+            }
+
+            function GetLastError() {
+                return "0"; // No error
+            }
+        })(jQuery);
+
+        /* ------header-profile-dropdown-start----  */
+
+        $(document).ready(function() {
+            $(".header-pro-photo a").click(function() {
+                $('.header-pro-log').slideToggle(300);
+            });
+            $('body').click(function(evt) {
+                if ($(evt.target).closest('.header-pro-photo a, .header-pro-log').length)
+                    return;
+                $('.header-pro-log').slideUp(300);
+            });
+        });
+
+        /* ------header-profile-dropdown-end----  */
+
+        function trackScorm(key, value, progress = 0) {
+
+            var course_id = "{{ $course->id }}";
+            var uniquekey = '{{ $sessionKey }}';
+            if ('{{ auth()->user()->hasRole('learner') }}') {
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route('scorm.track') }}',
+                    data: {
+                        course_id: course_id,
+                        uniquekey: uniquekey,
+                        progress: progress,
+                        key: key,
+                        value: value,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(data) {
+                        console.log(data);
+                    }
+                });
+            }
+        }
+
+
+
+        function trackScormQuiz(scormData) {
+
+            var course_id = "{{ $course->id }}";
+            var uniquekey = '{{ $sessionKey }}';
+            if ('{{ auth()->user()->hasRole('learner') }}') {
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route('scorm.track') }}',
+                    data: {
+                        course_id: course_id,
+                        uniquekey: uniquekey,
+                        key: 'cmi.all_data',
+                        scormData: scormData,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(data) {
+                        console.log(data);
+                    }
+                });
+            }
+        }
+        let isProcessing = false;
+
+
+        function completeScormCourse(course_id) {
+
+            if (isProcessing) return; // skip if already processing
+            isProcessing = true;
+            var course_id = course_id;
+            var uniquekey = '{{ $sessionKey }}';
+            $.ajax({
+                type: 'POST',
+                url: '{{ route('course.complete', $course->id) }}',
+                data: {
+                    course_id: course_id,
+                    uniquekey: uniquekey,
+                    key: 'cmi.complete',
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(data) {
+                    console.log(data);
+                },
+                complete: function() {
+                    isProcessing = false; // allow next one
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

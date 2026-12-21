@@ -1,0 +1,93 @@
+@media (max-width: 1650px) {
+
+	.reports-page .file-card .stat-label { font-size: 13px; }
+	.reports-page .file-card .stat-value { font-size: 16px; }
+
+}
+
+@media (max-width: 1550px) {
+
+	.file-card { width: 48%; }
+	.reports-page #search-form { width: 100%; margin-left: 0; }
+	.progress-box-contain { flex-direction: column; align-items: flex-start; }
+	.progress-canvas { height: 180px; width: 180px; }
+
+}
+@media (max-width: 1399px) {
+	
+	.learner-user-profile { gap: 20px 50px; }
+	#search-form { width: 50%; }
+	.section-header-title { width: calc(50% - 15px); }
+	
+}
+
+@media (max-width: 1024px) {
+	
+	.section-header-title { width: 100%; margin-bottom: 15px; }
+	.section-header #search-form { width: 100%; margin-left: 0; }
+	.progress-canvas { height: 150px; width: 150px; }
+	
+}
+
+@media (max-width: 991px) {
+	
+	.upload-area { padding: 20px; }
+	.reports-page .file-card { width: calc(100% - 30px); max-width: 500px; margin-inline: auto; }
+	.upload-resource-title, .browser-file-bor, .submit-btn { width: 100%; }
+	
+	.reports-select-cls { display: grid; grid-template-columns: repeat(2, 1fr); }
+
+	.reports-page .userBoxStatus {padding: 16px !important;}	
+	.reports-page .userBoxStatus .file-actions {position: relative !important; bottom: inherit !important; flex-wrap: wrap; padding-left: 0px; padding-right: 0;}
+	
+	
+}
+
+@media (max-width: 767px) {
+    .pagination{flex-wrap: wrap;}
+	.form-control { line-height: 22px; font-size: var(--ft-16); }
+	.tablesection div.dt-container { flex-direction: column; }
+	.tablesection .dt-paging nav { flex-wrap: wrap; gap: 5px 0; }
+
+	.resources-module .profile_info { order: 0; }
+	.resources-module .badge-grp { order: 1; }
+	.resources-module .progress-box-contain { order: 2; flex-direction: row; align-items: center; flex-wrap: wrap; }
+	
+	
+
+
+}
+
+@media (max-width: 575px) {
+
+	.select-cls { flex-direction: column; }
+	.reports-page .document-stats { grid-template-columns: 1fr; }
+	.reports-page .file-card .stat-label { text-align: left; word-break: break-all; }
+	.reports-page .document-stats .stat,
+	.reports-page .e-c-count { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 10px; }
+	.reports-page .resource-report .document-stats .stat { grid-template-columns: 1fr 1fr; }
+	.reports-page .resource-report .document-stats .stat-value { text-align: left; }
+	.reports-page .e-c-count .badge { white-space: normal; margin-top: 0; line-height: 1.2; }
+	
+	.user-status-view .file-card { position: relative; }
+	.user-status-view .badge { position: absolute; bottom: 1rem; left: 1rem; }
+
+	.session-box { padding: 12px; gap: 12px; }
+	.session-title { font-size: 16px; line-height: 24px; }
+	.session-box .download-btn { width: 30px; height: 30px; }
+	.file-icon-large { font-size: 14px; width: 62px; height: 62px; }
+
+	.file-info .file-name { font-size: 18px; }
+
+	.info-banner h2 { font-size: 20px; }
+	.info-banner h2::before { font-size: 24px; }
+	.info-banner p { font-size: 15px; }
+	.document-count span { font-size: 16px; }
+
+	.resources-module .profile_info { order: 0; width: 100%; }
+	.resources-module .progress-box-contain { order: 1; align-items: center; justify-content: center; }
+	.resources-module .badge-grp { order: 2; margin-right: auto; }
+
+	.reports-select-cls { display: grid; grid-template-columns: 1fr; }
+
+}

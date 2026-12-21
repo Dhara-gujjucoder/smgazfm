@@ -1,0 +1,137 @@
+@media (max-width: 1650px) {
+}
+
+@media (max-width: 1599px) {
+}
+
+@media (max-width: 1480px) {
+}
+
+@media (max-width: 1390px) {
+    .training-item .session-status { width: 100%; padding-top: 0; }
+}
+
+@media (max-width: 1360px) {
+    .fev-ler-box .col-md-6 {
+        margin-bottom: 30px;
+    }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1299px) {
+}
+
+@media (max-width: 1299px) {
+}
+
+@media (max-width: 1199px) {
+    body .task-table th{    font-size: 11px !important;    padding: 12px 7px;}
+
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+}
+
+@media (max-width: 1024px) {
+    .addmsha-popup-modal .modal-dialog {
+        margin: 0.5rem;
+    }
+    .addmsha-popup-modal .checkbox-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .calender-event-detail-popup #calEventEnrolled{    grid-template-columns: repeat(1, minmax(0, 1fr));}
+    .calendar-grid { width: 100%; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    .addmsha-popup-modal .common-cls .mb-4 { width: 100%; }
+    .session-new-profile { min-width: 500px; }
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content { flex-direction: column; }
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .schedule-list-labels { top: auto; bottom: 60px; }
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content { align-items: flex-start; }
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content .learner-detail { padding-top: 0; }
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .learner-detail span { flex-direction: row; gap: 10px; line-height: 20px; padding: 4px 8px; }
+    .training-header .com-header-sec .header-col h2 { font-size: 18px; }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .w-30p { max-width: 30% !important; width: min-content !important; }
+}
+
+@media (max-width: 767px) {
+    body .newboxcls .session-status.justify-content-center.statuscls { right: auto; left: 20px; bottom: 16px; justify-content: flex-start !important; }
+    .newboxcls .session-status{justify-content: flex-end !important;}
+    .session-box.newboxcls{flex-direction: column !important;}
+    body .newboxcls .session-status.justify-content-center.statuscls { width: auto !important; position: absolute; right: 0;}
+    body .newboxcls .session-status.justify-content-center.statuscls { width: auto !important; position: absolute; }
+    .calender-event-detail-popup .session-box{flex-direction: row;}
+    .pagination { flex-wrap: wrap; }
+    .trainig-sec { width: auto; }
+
+    .calendar-header { flex-direction: column; gap: 19px; align-items: flex-start !important; }
+
+    .learner-user-profile { justify-content: center; }
+
+    .session-box { flex-direction: column; align-items: flex-start; padding: 12px; }
+    #training-learner-list .session-box .session-status { width: 100%; }
+    .employee-header { display: none; }
+
+    .w-18p { width: 100% !important; }
+    .w-30p { width: 100% !important; }
+
+    .session-new-profile { max-width: 100%; min-width: auto; }
+    .learner-user-dsp { font-size: 14px; }
+
+    .upload-doc-box-new form { flex-wrap: wrap; gap: 10px; }
+
+    :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content { gap: 10px; }
+    /* :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content { align-items: flex-end; } */
+    /* :is(#training-wrapper, #training-schedule-list, #training-learner-list, #r-occurrences-cards) .common-multi-color-bg .session-content .learner-detail { justify-content: flex-end; } */
+    .training-header .com-header-sec .header-col h2 { display: none; }
+}
+@media (max-width: 575px) {
+   
+}
+@media (max-width: 500px) {
+      .calender-event-detail-popup .session-box{flex-direction: column;}
+        .calender-event-detail-popup .session-status .btn-group{        flex-direction: row !important;}
+}
+
+
+@media (max-width: 479px) {
+    .newboxcls .titleclsmain{    display: inline-block;
+    width: 100%;}
+    .newboxcls .session-title{font-size: 16px;}
+    .schedullinglearner-user-details{    gap: 10px;}
+     .newboxcls .session-meta{    font-size: 13px;margin: 0;}
+     .newboxcls .session-status{justify-content: flex-start !important;}
+     .lerner-actions-button{    justify-content: start;}
+     body .newboxcls .session-status.justify-content-center.statuscls {position: unset !important;}
+      .calender-event-detail-popup .session-title{    flex-wrap: wrap;}
+  
+    .learner-user-profile {
+        gap: 30px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+    }
+
+    .top-bar,
+    .progress-cls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .addmsha-popup-modal .checkbox-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 360px) {
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}

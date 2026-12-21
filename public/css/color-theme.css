@@ -1,0 +1,112 @@
+:root {
+
+  /* primary similar colors */ 
+  /*--primary-color: #0b1220;  /* side bar and used this in save buttons of forms, learner box area color */
+ /* --navebar-hover-color: #8f5c00; /* on hover side bar menu */
+  /*--secondary-color: #1f365c; /* most of used in Add new button, paginations , table title of Scrom Report(inner table) */  
+  /*--tabletr-color: #f4f7fb; /* table tr background color */  
+  /*--secondary-font: #1f365c; /* most of used in font color of table title, pagination, and side bar menu */
+
+   /* primary similar colors */ 
+   --primary-color: #0b1220;  
+   --navebar-hover-color: #8f5c00;
+   --secondary-color: #1f365c;
+   --tabletr-color: #f4f7fb; 
+   --secondary-font: #1f365c;
+
+  /*----differnt boxes background color of edit Course----*/
+  --courseedit-yellow-box-color:#ffecce;  /* course Status box background color*/
+  --courseedit-blue-box-color:#d7deff; /* course Certificate box background color*/
+  --courseedit-pink-box-color:#ffcec5; /* course Course duration box background color*/
+  --courseedit-green-box-color:#c4ffe4; /* course Due Date box background color*/
+  /*---- gradient boxes of dashbord of admin and learner */
+  
+  --yellow-gradient:#EC930D;
+  --blue-gradient:#5170fe;
+  --black-gradient:#0c111d;
+  --green-gradient:#039855;
+
+
+  /* Example theme colors
+  --primary-color: #0b1220; 
+  --navebar-hover-color: #8f5c00;
+  --secondary-color: #1f365c;
+  --tabletr-color: #f4f7fb;
+  --secondary-font: #1f365c;
+/*End Example theme colors */ 
+
+  /*---- background-border-color----*/
+
+  /*-------table--button-tr-color-----*/  
+  --table-btn-blue-color:#e8f1ff;  /* table button(enroll) color */
+  --table-btn-text-blue-color:#1d5fc2;  /* table button(enroll) color */
+  --table-btn-black-color:#eceef2; /* table button color (View report) */
+  --table-btn-text-black-color:#344054; /* table button color (View report) */
+  --table-btn-orange-color:#fff1dc; /* table button color(Edit)  */
+  --table-btn-text-orange-color:#a8600f; /* table button color(Edit)  */
+  --table-btn-green-color:#e8f5ee;
+  --table-btn-text-green-color:#2f9668;
+  --table-btn-red-color:#ffe8eb;
+  --table-btn-text-red-color:#c91d31;
+
+  --statusbg-color:#182f50; /*  using in view course,learner , Quiz report box background */
+  --tabbar-lightblue-color:#f5f6ff; /* top bar edit menu background of courses*/
+  --tab-lightgray-color:#f7f7f7; /* Report tab  with different selection bar background color */
+
+ 
+  --white-color:#ffffff;
+  --red-color:#D92D20; /* no need to change this one because this is most of cancle button, delete , and notice (Not aaplied to Modals Footer button) */
+  --green-color:#039855; /* no need to change this one because this is most of completed message and boxes */ 
+  --yellow-color:#EC930D; /* most of used in edit link of listing and status button in leaner Scrom report  */
+  --darkgray-color:#8a8a8a;
+  --gray-color:#4D5361;
+  --lightgray-color:#f7f7f7;
+  --light-blue-color:#d7deff;
+  --secondarygray-color:#cccccc;
+  --secondarypink-light-color:#ffeded;
+  --lightblue-color:#f5f6ff; /* top bar of edit courses */
+  
+  /*---- font-color----*/
+  --primary-font:#0c111d;
+  --white-font:#ffffff;
+  --red-font:#D92D20;
+  --green-font:#039855;
+  --blue-font:#5170fe;
+  --black-font:#0c111d;
+  --yellow-font:#EC930D;
+  --darkgray-font:#8a8a8a;
+  --gray-font:#4D5361;
+  --secondarygray-font:#cccccc;
+  --lightblue-font:#9ea2ac;
+
+  /*---- left-panel-menu-color----*/
+  
+  --navebar-font: #ffffff;
+  --coursebox-color: #f0a202;
+  --learnerbox-color: #2563eb;
+  --learningpathbox-color: #7c3aed;
+  --totalgroupbox-color: #0891b2;
+  --coursesinprogress-color: #f97316;
+  --coursescompletedbox-color: #059669;
+  --certificatesbox-color: #e11d48;
+
+  /*---- common-border-color----*/
+  --commonborder:#e3e8ef;
+  --commonborder-soft:#edf0f4;
+  
+  /*---- common-status-color----*/
+  --green-status-bg: #e6f6ee;
+  --green-status-font: #117448;
+  --red-status-bg: #ffe8eb;
+  --red-status-font: #c91d31;
+  --darkgray-status-bg: #edf0f4;
+  --darkgray-status-font: #687387;
+  --yellow-status-bg: #fff0dd;
+  --yellow-status-font: #a8600f;
+  /* --orange-status-bg: #ffe8d9; */
+  --orange-status-bg: #FFE8D6;
+  --orange-status-font: #f66d14;
+
+
+}
+

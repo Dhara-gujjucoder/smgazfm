@@ -1,0 +1,246 @@
+.header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d32f2f; padding-bottom: 15px; margin-bottom: 25px; }
+
+.header-left h1 { color: #d32f2f; font-size: 24px; margin-bottom: 0px; }
+
+.header-left p { color: #666; font-size: 12px; }
+
+.header-right { text-align: right; }
+
+.header-right .form-number { font-weight: bold; font-size: 14px; color: #333; }
+
+.header-right .omb { font-size: 11px; margin-top: 0; line-height: normal; }
+
+.alert-box { background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 15px; margin-bottom: 20px; font-size: 13px; color: #856404; }
+
+.form-section { margin-top: 30px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); margin-bottom: 25px; }
+
+.section-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+
+.section-number { width: 36px; height: 36px; background: #c9242b; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+.section-title { font-size: 16px; margin-bottom: 0; font-weight: 600; }
+
+.section-title label { margin-bottom: 0; }
+
+.form-section .form-check-input { width: 18px; height: 18px; margin-right: 8px; cursor: pointer; }
+
+.checkbox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 00px; }
+
+.form-row { display: flex; gap: 20px; margin-bottom: 20px; }
+
+.form-group { flex: 1; margin-bottom: 0; }
+
+.location-cls { font-weight: bold; margin-bottom: 5px; }
+
+.radio-group { display: flex; gap: 15px; margin-top: 8px; flex-wrap: wrap; }
+
+.construc-sec .checkbox-grid { grid-template-columns: repeat(2, 1fr); }
+
+.construc-sec .form-row { margin-bottom: 10px; }
+
+
+.subjects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
+
+.form-section .common-cls,
+.form-section .mb-4 { margin-bottom: 15px !important; border-bottom: 4px solid rgb(201 36 43 / 30%); padding-bottom: 15px; }
+
+.last-cls { border-bottom: none !important; }
+
+.form-check-label { cursor: pointer; }
+
+.task-training-section { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 20px; }
+
+.task-training-section h4 { font-size: 14px; color: #2c3e50; margin-bottom: 15px; font-weight: 600; }
+
+.task-table { width: 100%; border-collapse: collapse; background: white; /* border-radius: 6px; */     border-radius: 6px 0 0 0; overflow: hidden; }
+ table.task-table.right_task_table { border-radius: 0 6px 0 0; }
+.addlearner-popup .task-table td{       max-width: 151px;}
+.task-table thead { background: #f8f9fa; }
+
+.task-table th { padding: 12px 8px; text-align: left; font-size: 13px; font-weight: 600; color: #2c3e50; border-bottom: 2px solid #e0e0e0; }
+
+.task-table td { padding: 10px 5px; border-bottom: 1px solid #f0f0f0; width: 362px; vertical-align: top; }
+
+.form-section .form-check-input { flex-shrink: 0; }
+
+.checkbox-item { display: flex; align-items: flex-start; }
+
+.task-table input[type="text"],
+.task-table input[type="date"] { padding: 8px 12px; font-size: 13px; }
+
+.subjects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
+
+.signature-section { display: block; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 0px; }
+
+.signature-box { border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #fafafa; }
+
+.signature-box h4 { font-size: 14px; color: #2c3e50; margin-bottom: 15px; font-weight: 600; }
+
+.signature-line { border-bottom: 2px solid #999; height: 60px; margin-bottom: 15px; }
+
+.signature-wrapper { margin-bottom: 0px; }
+
+.signature-pad { width: 100%; height: 150px; border: 1px solid #ccc; border-radius: 6px; background: #fff; overflow: visible; cursor: crosshair; }
+
+.signature-actions { margin-top: 0px; }
+
+.signature-section .signature-pad { width: 100%; height: 140px; }
+
+ button#addRowBtn { margin-top: 30px; }
+
+.speci-cls { color: var(--primary-font) !important }
+
+ p.info-text { margin-top: 0px; }
+
+.second-sign { margin-top: 30px; }
+
+.signature-section .note-box { margin: 0; }
+
+.signature-actions button.btn-secondary { padding: 7px 0px; }
+
+.digitl-sign { margin-top: 15px; }
+
+textarea#otherTrainingSpecify { margin-top: 10px; }
+
+button.sign-popup.form-control { height: 40px; }
+
+.signature-cell img { border-radius: 8px !important; border: 1px solid var(--commonborder) !important; background: var(--white-color) !important; width: 100% !important; height: 48px !important; margin: 0 !important; object-fit: contain !important; }
+
+.signature-wrapper .sign-popup.form-control { height: 140px; margin-bottom: 15px; }
+
+.img-upload { /* display: flex; */ /* flex-direction: column; */ align-items: center; gap: 15px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background-color: #fafafa; /* width: 300px; */ margin-top: 30px; }
+
+.file-input-wrapper { position: relative; width: 100%; }
+
+.custom-file-button { display: inline-block; padding: 8px 15px; border: 1px solid #ccc; border-radius: 5px; background-color: #fff; cursor: pointer; font-weight: 500; }
+
+.custom-file-button:hover { background-color: #f0f0f0; }
+
+.file-input-wrapper input[type="file"] { width: 100%; padding: 10px; border-radius: 5px; border: 2px dashed #ccc; cursor: pointer; transition: border-color 0.3s; }
+
+.file-input-wrapper input[type="file"]:hover { border-color: #c9242b; }
+
+.preview img { border-radius: 5px; border: none; width: 150px; margin: 15px 0; }
+
+.preview p {
+ font-size: 14px; }
+
+
+.preview { text-align: left; }
+
+.upload-container { width: 100%; padding: 10px; border-radius: 5px; border: 2px dashed #ccc; cursor: pointer; transition: border-color 0.3s; }
+
+.table-responsive .delete-btn {
+ display: flex; justify-content: end; width: fit-content; margin: 15px 0 0 auto; }
+
+
+
+.option-btn:hover { background-color: #0056b3; }
+
+ #optionMenu { display: flex; justify-content: space-between; margin: 15px 0; gap: 15px; }
+
+ #optionMen .table-sm-btn { width: 100%; }
+
+.sign-wraps { width: 50%; }
+
+.common-cls .mb-4 { width: 50%; padding: 0; border: none; margin: 0; }
+
+.signature-pad { margin-bottom: 15px; }
+
+ td.clear-td { width: 6px !important; padding: 10px 0; }
+
+.clear-td .btn.btn-secondary.clear-row { padding: 10px 0; padding-right: 7px; }
+
+.blank_th { padding: 0 !important; }
+
+.clear-td button.btn.btn-secondary.clear-row,
+.delete-td button.btn.btn-secondary.clear-row { text-decoration: none; transition: all .3s linear; }
+
+.clear-td .btn.btn-secondary.clear-row:hover { text-decoration: underline; }
+
+ canvas.signature-pad-modal { margin: 0 auto 15px auto !important; display: flex; }
+
+ /* .btn:active {
+     background-color: transparent !important;
+     color: unset;
+     background-color: transparent;
+     border-color: transparent;
+     box-shadow: none !important;
+ } */
+
+ .delete-td {
+     border-top: 1px solid #f0f0f0;
+ }
+
+ tr.task-row.error-row {
+     background: rgba(210, 39, 48, 0.2);
+ }
+
+ .delete-td .delete-row {
+    padding: 6px 6px !important;
+    font-size: 15px !important;
+ }
+
+ .addlearner-popup-inner .modal-dialog-scrollable .modal-body {
+     background: #fafafa;
+ }
+
+ .checkbox-grid .error {
+     grid-column: 1/-1;
+     width: fit-content;
+     display: inline-block;
+ }
+
+ .msha-other-field-block {
+     grid-column: 1 / -1;
+     width: 100%;
+     margin-top: 5px;
+ }
+
+ .radio-group .msha-other-field-block {
+     flex: 0 0 100%;
+     width: 100%;
+ }
+
+ .subjects-grid .msha-other-field-block {
+     grid-column: 1 / -1;
+ }
+
+ .msha-other-field-block .msha-other-textarea {
+     width: 100%;
+     margin-top: 8px;
+ }
+
+ .msha-other-field-block label.error,
+ .msha-other-field-block .msha-other-field-error {
+     display: block;
+     width: 100%;
+     margin-top: 4px;
+     font-size: 13px;
+     color: #dc3545;
+ }
+
+ .radio-group .error {
+     flex-basis: 100%;
+ }
+
+
+ .signature-cell.learner-sign {
+     position: relative;
+ }
+
+ .learner-sign .error {
+     width: 100%;
+     position: absolute;
+     bottom: 0;
+ }
+
+ .learner-sign canvas.signature-pad {
+     margin-bottom: 30px;
+ }
+
+
+ .disabled-section {
+     opacity: 0.5;
+     pointer-events: none;
+ }

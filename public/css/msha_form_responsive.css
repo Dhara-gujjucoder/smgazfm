@@ -1,0 +1,130 @@
+@media (max-width: 1700px) {}
+
+
+@media (max-width: 1600px) {}
+
+
+@media (max-width: 1500px) {}
+
+@media (max-width: 1469px) {}
+
+
+@media (max-width: 1350px) {}
+
+@media (max-width: 1299px) {}
+
+
+
+@media only screen and (min-width:992px) and (max-width:1199px) {}
+
+@media (max-width: 1024px) {}
+
+
+
+@media (max-width: 1199px) {
+
+    body .task-table td,
+    body .common-cls .mb-4 {
+        width: 100%;
+        max-width: 100% !important;
+    }
+
+    table {
+        border: 0;
+    }
+
+    table caption {
+        font-size: 1.3em;
+    }
+
+    table thead {
+        border: none;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        width: 1px;
+    }
+
+    table tr {
+        border-bottom: none;
+        display: block;
+        margin-bottom: .625em;
+    }
+
+    table td {
+        border-bottom: 1px solid #ddd;
+        display: block;
+        font-size: .8em;
+        text-align: right;
+    }
+
+    table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    table td:last-child {
+        border-bottom: 0;
+    }
+
+    table thead {
+        display: none;
+    }
+
+    table tr {
+        display: block;
+    }
+
+    table td {
+        display: block;
+    }
+
+
+
+
+}
+
+@media (max-width: 991px) {
+    .sign-wraps {
+        width: 100%;
+    }
+
+    .task-row input.form-control,
+    .signature-pad {
+        width: 100%;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {}
+
+@media (max-width: 767px) {
+    .form-section {
+        padding: 15px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .subjects-grid {
+        grid-template-columns: repeat(1, 1fr);
+
+    }
+}
+
+
+@media (max-width: 575px) {
+  .task-training-section  .table-responsive{flex-direction: column;}
+    .checkbox-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 479px) {}
