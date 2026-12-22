@@ -49,7 +49,9 @@
         </div>
       </div>
 
-      @include('auth.hub.partials.help-card')
+      <div class="employee-communication-sec">
+        @include('auth.hub.partials.help-card')
+      </div>
 
     </div>
 

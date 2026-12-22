@@ -244,9 +244,8 @@ a {
 .link-red:hover{color:var(--red-dark);}
 .link-red i{font-size:16px;}
 
-/* ---- login page help card ----
-   Scoped to .employee-communication-sec so the password pages keep the
-   compact card. Works with any number of help items. */
+/* ---- login and password page help card ----
+   Scoped to .employee-communication-sec. Works with any number of help items. */
 .employee-communication-sec .help-card{
   flex:1;display:flex;flex-direction:column;gap:12px;padding:0 14px 14px;
   position:relative;overflow:hidden;isolation:isolate;
