@@ -60,10 +60,11 @@
             <button type="submit" class="btn-red w-100" id="submit">Sign In</button>
           </form>
 
-          <div class="or"><span>OR</span></div>
-          <div class="or-down-arrow">
-            <i class="ti ti-arrow-narrow-down"></i>
-          </div>
+          <div class="or">
+            <span>OR</span>
+            <div class="or-down-arrow"><i class="ti ti-arrow-narrow-down"></i></div>
+        </div>
+          
         </div>
       </div>
 

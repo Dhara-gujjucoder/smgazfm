@@ -12,9 +12,9 @@
                 </a>
 
                 <div class="all-filter-group width-filter">
-                    <label><i class="ti ti-adjustments"></i>Filter by Primary Location</label>
-                    <select id="PrimaryLocationId" class="form-control select2" data-placeholder="All Primary Location">
-                        <option value="all">All Primary Location </option>
+                    <label><i class="ti ti-adjustments"></i>Filter by Site</label>
+                    <select id="PrimaryLocationId" class="form-control select2" data-placeholder="All Sites">
+                        <option value="all">All Sites </option>
                         @foreach ($primary_room as $room)
                             <option value="{{ $room->id }}">{{ $room->title }}</option>
                         @endforeach
@@ -44,7 +44,7 @@
                             <thead>
                                 <tr>
                                     <th>Department</th>
-                                    <th>Primary Location</th>
+                                    <th>Site</th>
                                     <th>Description</th>
                                     <th>Status</th>
                                     <th>Created By</th>
@@ -86,10 +86,10 @@
 
                     <div id="isPrimaryLocation">
                         <div class="mb-3 errormessageshow">
-                            <label class="form-label">Select Primary Location <span>*</span></label>
+                            <label class="form-label">Site <span>*</span></label>
                             <select class="form-control select2" name="primary_location_id" id="primary_location_id"
-                                data-placeholder="Select Primary Location">
-                                <option value="">Select Primary Location</option>
+                                data-placeholder="Select Site">
+                                <option value="">Select Site</option>
                                 @foreach ($primary_room as $room)
                                     <option value="{{ $room->id }}">{{ $room->title }}</option>
                                 @endforeach
@@ -239,7 +239,7 @@
                             title: 'Department'
                         }, {
                             data: 'primary_location_id',
-                            title: 'Primary Location'
+                            title: 'Site'
                         },
                         {
                             data: 'description',
@@ -328,7 +328,7 @@
             },
             messages: {
                 primary_location_id: {
-                    required: "Primary Location is required."
+                    required: "Site is required."
                 },
                 title: {
                     required: "Department is required.",

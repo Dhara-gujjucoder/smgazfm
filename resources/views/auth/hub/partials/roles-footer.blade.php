@@ -77,7 +77,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <span><i class="ti ti-lock"></i>Your security is important to us. This system is for authorized use only.</span>
-    <span>&copy; {{ date('Y') }} Grupo México Mining – ASARCO.&nbsp; All rights reserved.</span>
+    <span>&copy; {{ date('Y') }} Grupo México Mining – SMG.&nbsp; All rights reserved.</span>
   </div>
 </footer>
 @endif

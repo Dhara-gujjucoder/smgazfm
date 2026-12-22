@@ -17,7 +17,7 @@
     <!------------------------------------------------------------
         ******** Task Training  || Learning Certificate ********
     -------------------------------------------------------------->
-    <div class="rep-tabs w-fit-content">
+    {{-- <div class="rep-tabs w-fit-content">
         <ul>
             <li><a href="{{ route('learner.certificates', $learner->id) }}"><i class="ti ti-activity-heartbeat"></i>Task
                     Training</a></li>
@@ -28,14 +28,14 @@
                       class="ti ti-file-certificate"></i>
                     Archived Certificates</a></li>
         </ul>
-    </div>
+    </div> --}}
 
     <!------------------------------------------------------------
         ********** Export **********
     -------------------------------------------------------------->
     <div class="filter-flex-w">
         <div class="course-filter">
-            <div class="all-filter-group multifilter w250">
+            {{-- <div class="all-filter-group multifilter w250">
                 <label for="filter_expire" class="form-label"><i class="ti ti-adjustments"></i>Expired Type</label>
                 <select name="filter_expire_type" id="filter_expire_type" class="form-select select2">
                     <option value="all">All</option>
@@ -56,12 +56,12 @@
                 <label for="filter_expire" class="form-label">To Expire date</label>
                 <input type="text" class="form-control d-block datepicker" id="to_filter_expire"
                     name="training_requirements_completed_date">
-            </div>
+            </div> --}}
 
-            <div class="addnew-certbtn"><button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
+            {{-- <div class="addnew-certbtn"><button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
                     Apply
                 </button>
-            </div>
+            </div> --}}
             
             <div class="course-filter">
                 <div class="rep-btn">
@@ -85,7 +85,7 @@
     </div> -->
 
 
-    <div class="legend-bg">
+    {{-- <div class="legend-bg">
         <div class="legend-item">
             <div class="legend-color-info green-gred-bg"></div> <!-- legend-red -->
             <span>Expired</span>
@@ -102,7 +102,7 @@
             <div class="legend-color-info greencolorbg"></div> <!-- legend-green -->
             <span>Valid/Never</span>
         </div>
-    </div>
+    </div> --}}
 
     <!----------------------------------------
         ************* Datatable *************

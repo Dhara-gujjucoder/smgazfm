@@ -100,20 +100,20 @@
                 class="{{ request()->routeIs('learners.show') || request()->routeIs('learner.activity') ? 'cls-active' : '' }}">
                 <a href="{{ route('learners.show', $learner->id) }}"><i class="ti ti-file-search"></i>Analysis</a>
             </li>
-                <li class="{{ request()->routeIs('learner.training_report') ? 'cls-active' : '' }}">
+                {{-- <li class="{{ request()->routeIs('learner.training_report') ? 'cls-active' : '' }}">
                     <a href="{{ route('learner.training_report', $learner->id) }}"><i class="ti ti-file-analytics"></i>
                         Training Report</a>
-                </li>
+                </li> --}}
                 <li class="{{ request()->routeIs('learner.certificates') ? 'cls-active' : '' }}">
                     <a href="{{ route('learner.certificates', $learner->id) }}"><i class="ti ti-certificate"></i>
                         Certificates</a>
                 </li>
-                @if ($learner->learner_type != 2 || $learner->resource_document_learner()->exists())
+                {{-- @if ($learner->learner_type != 2 || $learner->resource_document_learner()->exists())
                 <li class="{{ request()->routeIs('learner.documents') ? 'cls-active' : '' }}">
                     <a href="{{ route('learner.documents', $learner->id) }}"><i class="ti ti-bookmarks"></i>
                         Documents</a>
                 </li>
-                @endif
+                @endif --}}
             <!-- @if ($learner->hasRole('learner'))
 
             @endif -->

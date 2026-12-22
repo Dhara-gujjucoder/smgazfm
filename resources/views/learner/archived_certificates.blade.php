@@ -102,28 +102,28 @@
                     class="{{ request()->routeIs('learners.show') || request()->routeIs('learner.activity') ? 'cls-active' : '' }}">
                     <a href="{{ route('learners.show', $learner->id) }}"><i class="ti ti-file-search"></i>Analysis</a>
                 </li>
-                    <li class="{{ request()->routeIs('learner.training_report') ? 'cls-active' : '' }}">
+                    {{-- <li class="{{ request()->routeIs('learner.training_report') ? 'cls-active' : '' }}">
                         <a href="{{ route('learner.training_report', $learner->id) }}"><i class="ti ti-file-analytics"></i>
                             Training Report</a>
-                    </li>
+                    </li> --}}
                     <li
                         class="{{ request()->routeIs('learner.certificates') || request()->routeIs('learner.learning_certificate') || request()->routeIs('learner.archived_certificates') ? 'cls-active' : '' }}">
                         <a href="{{ route('learner.certificates', $learner->id) }}"><i class="ti ti-certificate"></i>
                             Certificates</a>
                     </li>
-                    @if ($learner->learner_type != 2 || $learner->resource_document_learner()->exists())
+                    {{-- @if ($learner->learner_type != 2 || $learner->resource_document_learner()->exists())
                     <li class="{{ request()->routeIs('learner.documents') ? 'cls-active' : '' }}">
                         <a href="{{ route('learner.documents', $learner->id) }}"><i class="ti ti-bookmarks"></i>
                             Documents</a>
                     </li>
-                    @endif
+                    @endif --}}
             </ul>
         </div>
     </div>
 </div>
 
 <div class="common-wrap-box certificate-sec-part">
-    <div class="rep-tabs w-fit-content">
+    {{-- <div class="rep-tabs w-fit-content">
         <ul>
             <li><a href="{{ route('learner.certificates', $learner->id) }}"><i
                         class="ti ti-activity-heartbeat"></i>Task Training</a></li>
@@ -134,11 +134,11 @@
                         class="ti ti-file-certificate"></i>
                     Archived Certificates</a></li>
         </ul>
-    </div>
+    </div> --}}
 
     <div class="filter-flex-w">
         <div class="course-filter">
-            <div class="all-filter-group trainig-sec">
+            {{-- <div class="all-filter-group trainig-sec">
                 <label for="from_filter_expire" class="form-label">From Expire date</label>
                 <input type="text" class="form-control d-block datepicker" id="from_filter_expire"
                     name="from_filter_expire">
@@ -148,13 +148,13 @@
                 <label for="to_filter_expire" class="form-label">To Expire date</label>
                 <input type="text" class="form-control d-block datepicker" id="to_filter_expire"
                     name="to_filter_expire">
-            </div>
+            </div> --}}
 
-            <div class="addnew-certbtn">
+            {{-- <div class="addnew-certbtn">
                 <button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
                     Apply
                 </button>
-            </div>
+            </div> --}}
         </div>
     </div>
 

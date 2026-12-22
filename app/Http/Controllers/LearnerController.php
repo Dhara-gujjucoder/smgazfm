@@ -501,6 +501,8 @@ class LearnerController extends Controller
     // Training Report
     public function learner_training_report(Request $request, $id)
     {
+        return redirect()->route('learners.show', $id);
+
         $data['progress'] = $this->learnerProgress((int) $id);
         $data['page_title'] = 'Learner Training Report';
         $data['learner'] = User::withTrashed()->with('training_schedules')->find($id);
@@ -1160,10 +1162,11 @@ class LearnerController extends Controller
 
     public function learner_certificates(Request $request, $id)
     {
-        $learner = User::withTrashed()->with('parent_location')->findOrFail($id);
+        $learner = User::withTrashed()->with(['parent_location', 'department'])->findOrFail($id);
         $data['learner'] = $learner->load('groups');
         $data['page_title'] = 'Learner Certificates';
         $data['courses'] =  Course::get();
+        $data['progress'] = $this->learnerProgress((int) $id);
 
         $query = TaskTrainingCertificate::where('user_id', $id);
         $data['certificate_status'] = $learner->certificate_status;;
@@ -1280,6 +1283,10 @@ class LearnerController extends Controller
 
     public function archived_certificates(Request $request, $id)
     {
+        if (!$request->ajax()) {
+            return redirect()->route('learner.certificates', $id);
+        }
+
         $learner = User::withTrashed()->with('parent_location')->findOrFail($id);
         $data['learner'] = $learner->load('groups');
         $data['page_title'] = 'Learner Certificates';
@@ -1348,6 +1355,10 @@ class LearnerController extends Controller
 
     public function learning_certificate(Request $request, $id)
     {
+        if (!$request->ajax()) {
+            return redirect()->route('learner.certificates', $id);
+        }
+
         $learner = User::withTrashed()->findOrFail($id);
         $data['learner'] = $learner->load('groups');
         $data['page_title'] = 'Learner Certificates';
@@ -1425,6 +1436,8 @@ class LearnerController extends Controller
 
     public function learner_view_documents($id)
     {
+        return redirect()->route('learners.show', $id);
+
         $data['page_title'] = 'Learner Documents';
         $data['learner'] = User::where('id', $id)->withTrashed()->first();
         $data['certificate_status'] = $data['learner']->certificate_status;

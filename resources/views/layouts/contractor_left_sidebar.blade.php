@@ -121,22 +121,25 @@
                 @endif
 
                 
-                <li class="{{ $isTrainingMenu ? 'menu-collapse-active' : '' }}">
-                    <button type="button" class="subarrow" data-bs-toggle="collapse" data-bs-target="#training-nav"
-                        aria-expanded="{{ $isTrainingMenu ? 'true' : 'false' }}" aria-controls="training-nav">
-                        <i class="ti ti-book"></i><span class="menu-title">Training</span>
-                    </button>
-                    <div class="nav-submenu collapse {{ $isTrainingMenu ? 'show' : '' }}" id="training-nav">
-                        <nav class="sb-sidenav-menu-nested nav">
-                            @if (auth()->user()->hasRole('learner'))
-                                <a class="nav-link {{ $isMyClassSchedule ? 'active' : '' }}"
-                                    href="{{ route('class_schedule.training_schedules', ['type' => 'training']) }}">
-                                    <i class="ti ti-book"></i>My Class Schedule
-                                </a>
-                            @endif
-                        </nav>
-                    </div>
-                </li>
+                {{-- Class Scheduling module hidden from left sidebar --}}
+                @if (false)
+                    <li class="{{ $isTrainingMenu ? 'menu-collapse-active' : '' }}">
+                        <button type="button" class="subarrow" data-bs-toggle="collapse" data-bs-target="#training-nav"
+                            aria-expanded="{{ $isTrainingMenu ? 'true' : 'false' }}" aria-controls="training-nav">
+                            <i class="ti ti-book"></i><span class="menu-title">Training</span>
+                        </button>
+                        <div class="nav-submenu collapse {{ $isTrainingMenu ? 'show' : '' }}" id="training-nav">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                @if (auth()->user()->hasRole('learner'))
+                                    <a class="nav-link {{ $isMyClassSchedule ? 'active' : '' }}"
+                                        href="{{ route('class_schedule.training_schedules', ['type' => 'training']) }}">
+                                        <i class="ti ti-book"></i>My Class Schedule
+                                    </a>
+                                @endif
+                            </nav>
+                        </div>
+                    </li>
+                @endif
                
 
 

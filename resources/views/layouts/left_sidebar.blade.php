@@ -60,13 +60,15 @@
                     request()->is('learners') ||
                     request()->is('learner/*') ||
                     request()->is('department/*') ||
-                    request()->is('company/*');
+                    request()->is('company/*') ||
+                    request()->is('rooms*');
                 $isLearnerMenuOpen =
                     (request()->is('groups') ||  request()->is('groups/show_learners/*')  && !request()->is('groups/*/edit')) ||
                     request()->is('learners') ||
                     request()->is('all_certificates') ||
                     request()->is('department') ||
-                    request()->is('company');
+                    request()->is('company') ||
+                    request()->is('rooms*');
 
                 $isAnalysis =
                     request()->is('analysis*') ||
@@ -220,6 +222,12 @@
                                     href="{{ route('all_certificates.index') }}">
                                     <i class="ti ti-certificate-2"></i>All Certificates
                                 </a>
+                                @if (auth()->user()->canAny(['add location', 'edit location', 'delete location']))
+                                    <a class="nav-link {{ $isRooms ? 'active' : '' }}"
+                                        href="{{ route('rooms.index') }}">
+                                        <i class="ti ti-current-location"></i>Sites
+                                    </a>
+                                @endif
                                 @if (!auth()->user()->hasRole('scheduling_clerk'))
                                     <a class="nav-link {{ request()->is('department*') ? 'active' : '' }}"
                                         href="{{ route('department.index') }}">
@@ -281,12 +289,13 @@
 
 
 
-                @if (auth()->user()->hasRole('super_admin') ||
+                {{-- Class Scheduling module hidden from left sidebar --}}
+                @if (false && (auth()->user()->hasRole('super_admin') ||
                         auth()->user()->hasRole('admin') ||
                         auth()->user()->hasRole('scheduling_admin') ||
                         auth()->user()->hasRole('scheduling_manager') ||
                         auth()->user()->hasRole('scheduling_clerk') ||
-                        auth()->user()->hasRole('learner'))
+                        auth()->user()->hasRole('learner')))
 
                     <li class="{{ $isTrainingMenu ? 'menu-collapse-active' : '' }}">
                         <button type="button" class="subarrow" data-bs-toggle="collapse" data-bs-target="#training-nav"
@@ -335,14 +344,6 @@
                                     </a>
                                 @endif
 
-                                @if (auth()->user()->canAny(['add location', 'edit location', 'delete location']))
-                                    <a class="nav-link {{ $isRooms ? 'active' : '' }}"
-                                        href="{{ route('rooms.index') }}">
-                                        <i class="ti ti-current-location"></i>Class Locations/Rooms
-                                    </a>
-                                @endif
-
-                                
                                 @if (auth()->user()->hasRole('learner'))
                                     <a class="nav-link {{ $isMyClassSchedule ? 'active' : '' }}"
                                         href="{{ $isLearnerScheduleUserSidebar ? route('class_schedule.training_schedules', ['type' => 'training']) : route('my.class.schedule') }}">

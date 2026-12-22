@@ -15,7 +15,7 @@
                 <li><a href="{{ route('settings.support_settings') }}">Support Settings</a></li>
                 <li><a href="{{ route('settings.request_training_setting') }}">Request Training Settings</a></li>
                 <li><a href="{{ route('settings.notice') }}">Notice Settings</a></li>
-                <li><a href="{{ route('settings.msha_form_settings') }}">MSHA Form Settings</a></li>
+                {{-- <li><a href="{{ route('settings.msha_form_settings') }}">MSHA Form Settings</a></li> --}}
                 <li><a href="{{ route('settings.manager_splash_page') }}" class="active">Manage Splash Page</a></li>
             </ul>
         </div>

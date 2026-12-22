@@ -13,20 +13,13 @@ class TrainingLocationController extends Controller
     public function index(Request $request)
     {
         // dd($request->all_site);
-        $data['page_title'] = 'Class Locations/Rooms';
+        $data['page_title'] = 'Sites';
         $data['learner'] = auth()->user();
         $data['primary_room'] = TrainingLocation::where('is_primary', 1)->where('status', 1)->get();
 
         if ($request->ajax()) {
             $query = TrainingLocation::with(['creator'])->latest()
-                ->when($request->filled('primary_location_id'), function ($q) use ($request) {
-                    if ($request->primary_location_id != null && $request->primary_location_id != 'all') {
-                        $q->where('primary_location_id', $request->primary_location_id);
-                    }
-                })
-                ->when($request->all_site == 1, function ($q) {
-                    $q->where('is_primary', 1);
-                })
+                ->where('is_primary', 1)
                 ->get();
             $filteredCount = $query->count();
             return DataTables::of($query)
@@ -75,16 +68,16 @@ class TrainingLocationController extends Controller
     public function store(Request $request)
     {
         $rooms = TrainingLocation::Create([
-            'is_primary' => $request->is_primary,
-            'primary_location_id' => $request->primary_location_id ?? null,
+            'is_primary' => 1,
+            'primary_location_id' => null,
             'title' => $request->title,
             'description' => $request->description,
-            'mine_location' => $request->mine_location,
+            // 'mine_location' => $request->mine_location,
             'capacity' => $request->capacity,
             'status' => $request->status,
             'created_by' => auth()->user()->id,
         ]);
-        return response()->json(['success' => true, 'message' => 'Room added successfully']);
+        return response()->json(['success' => true, 'message' => 'Site added successfully']);
     }
 
     public function edit($id)
@@ -99,14 +92,14 @@ class TrainingLocationController extends Controller
         $room = TrainingLocation::findOrFail($id);
         $room->update([
             /* 'is_primary' => $request->is_primary, */
-            'primary_location_id' => $request->primary_location_id ?? null,
+            'primary_location_id' => null,
             'title' => $request->title,
             'description' => $request->description,
-            'mine_location' => $request->mine_location,
+            // 'mine_location' => $request->mine_location,
             'capacity' => $request->capacity,
             'status' => $request->status,
         ]);
-        return response()->json(['success' => true, 'message' => 'Room updated successfully']);
+        return response()->json(['success' => true, 'message' => 'Site updated successfully']);
     }
 
     public function isDeletable($id)
@@ -124,15 +117,15 @@ class TrainingLocationController extends Controller
             $isOrAre = ($training_count == 1) ? 'is' : 'are';
             $trainingWord = ($training_count == 1) ? 'training' : 'trainings';
 
-            $htmlMessage  = '<div><p>There ' . $isOrAre . ' <b>' . $training_count . '</b> ' . $trainingWord . ' using the <b>' . $restrictionDetails['location_title'] . '</b> Room.</p>';
-            $htmlMessage .= '<div class="note-box mx-auto-note"><p><b>Note:</b> There ' . $isOrAre . ' ' . $trainingWord . ' using this Room. As a result, you can no longer delete it — you can only inactivate it.</p></div></div>';
+            $htmlMessage  = '<div><p>There ' . $isOrAre . ' <b>' . $training_count . '</b> ' . $trainingWord . ' using the <b>' . $restrictionDetails['location_title'] . '</b> Site.</p>';
+            $htmlMessage .= '<div class="note-box mx-auto-note"><p><b>Note:</b> There ' . $isOrAre . ' ' . $trainingWord . ' using this Site. As a result, you can no longer delete it — you can only inactivate it.</p></div></div>';
 
             return response()->json([
                 'is_deletable' => false,
                 'message' => $htmlMessage
             ]);
         } else {
-            $htmlMessage = 'You want to remove this Room? Once removed, it cannot be recovered.';
+            $htmlMessage = 'You want to remove this Site? Once removed, it cannot be recovered.';
             return response()->json([
                 'is_deletable' => true,
                 'message' => $htmlMessage
@@ -144,16 +137,16 @@ class TrainingLocationController extends Controller
     {
         $room = TrainingLocation::findorfail($id);
         if (!$room) {
-            return response()->json(['success' => false, 'msg' => 'Room not found'], 404);
+            return response()->json(['success' => false, 'msg' => 'Site not found'], 404);
         }
         $room->update(['status' => 0]);
-        return response()->json(['success' => true, 'msg' => 'Room Status Deactivated']);
+        return response()->json(['success' => true, 'msg' => 'Site Status Deactivated']);
     }
 
     public function destroy($id)
     {
         $room = TrainingLocation::findOrFail($id);
         $room->delete();
-        return redirect()->route('rooms.index')->with('success', 'Room deleted successfully.');
+        return redirect()->route('rooms.index')->with('success', 'Site deleted successfully.');
     }
 }

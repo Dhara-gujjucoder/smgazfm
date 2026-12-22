@@ -209,13 +209,11 @@ a {
 }
 .btn-red:hover{background:var(--red-dark); color: #fff; }
 
-.or{ position:relative;text-align:center;margin-top:26px;}
+.or{ position:relative;text-align:center;margin-top:26px; display: flex; align-items: center; justify-content: center; }
 .or::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#2C3441;}
-.or span{
-  font-size: 16px; position:relative;background:var(--card-dark);padding:0 20px;color:#98A2B3;font-weight:500;
-}
-.or-down-arrow { color:#98A2B3; display: flex; }
-.or-down-arrow i { font-size: 25px; margin: 15px auto 0; }
+.or span{ font-size: 16px; position:relative;background:var(--card-dark);padding:0 10px 0 20px;color:#98A2B3;font-weight:500;}
+.or-down-arrow { color:#98A2B3; display: flex; background: var(--card-dark); position: relative; }
+.or-down-arrow i { font-size: 22px; padding: 0px 15px 0 0; }
 
 /* =========================================================
    HELP CARD
@@ -245,6 +243,109 @@ a {
 }
 .link-red:hover{color:var(--red-dark);}
 .link-red i{font-size:16px;}
+
+/* ---- login page help card ----
+   Scoped to .employee-communication-sec so the password pages keep the
+   compact card. Works with any number of help items. */
+.employee-communication-sec .help-card{
+  flex:1;display:flex;flex-direction:column;gap:12px;padding:0 14px 14px;
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#fff 0%,#eef2f8 100%);
+  }
+.employee-communication-sec .help-divider{display:none;}
+
+/* header: navy dome with radar rings and a headset badge */
+.employee-communication-sec .help-card h3{
+  position:relative;isolation:isolate;margin:0 -14px 4px;padding:18px 20px 24px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  color:#fff;text-align:center;
+  }
+.employee-communication-sec .help-card h3::after{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-22%;right:-22%;
+  border-radius:0 0 50% 50% / 0 0 34% 34%;
+  background:
+    repeating-radial-gradient(circle at 50% 44px,transparent 0 33px,rgba(255,255,255,.08) 33px 34px),
+    linear-gradient(150deg,#2d4d80 0%,var(--red-dark) 50%,#0f1c33 100%);
+  }
+.employee-communication-sec .help-card h3::before{
+  content:"\eb90";font-family:"tabler-icons";font-weight:400;font-size:28px;line-height:1;
+  width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--red);color:var(--red-dark);
+  animation:help-pulse 2.4s ease-out infinite;
+  }
+
+/* cards share the free height; odd ones lead in gold, even ones in navy */
+.employee-communication-sec .help-item{
+  --accent:var(--red);
+  position:relative;overflow:hidden;flex:1 0 auto;gap:12px;padding:14px 14px 14px 16px;
+  background:#fff;border-radius:14px;box-shadow:0 8px 22px rgba(31,54,92,.12);
+  transition:transform .25s ease,box-shadow .25s ease;
+  }
+.employee-communication-sec .help-item:nth-of-type(4n+3){--accent:var(--red-dark);}
+.employee-communication-sec .help-item::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);
+  }
+.employee-communication-sec .help-item::after{
+  content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;
+  border:14px solid var(--accent);opacity:.08;pointer-events:none;transition:transform .35s ease;
+  }
+.employee-communication-sec .help-item:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(31,54,92,.2);}
+.employee-communication-sec .help-item:hover::after{transform:scale(1.5);}
+.employee-communication-sec .help-item .circle-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;transition:transform .25s ease;}
+.employee-communication-sec .help-item:hover .circle-icon{transform:rotate(-8deg) scale(1.08);}
+.employee-communication-sec .help-item > div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere;}
+.employee-communication-sec .help-item p:last-of-type{margin-bottom:10px;}
+
+.employee-communication-sec .help-item .link-red{
+  justify-content:space-between;align-self:stretch;margin-top:auto;
+  padding:5px 5px 5px 14px;border-radius:999px;font-size:13px;
+  background:var(--red);color:var(--card-dark);
+  }
+.employee-communication-sec .help-item .link-red i{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;color:var(--red-dark);transition:transform .25s ease;
+  }
+.employee-communication-sec .help-item:nth-of-type(4n+3) .link-red{background:var(--red-dark);color:#fff;}
+.employee-communication-sec .help-item .link-red:hover i{transform:  rotate(-45deg);}
+
+
+/* desktop: the card fills the column height */
+@media (min-width:992px){
+  .employee-communication-sec{align-self:stretch;display:flex;flex-direction:column;}
+  .employee-communication-sec .help-col{flex:1 0 auto;width:100%;display:flex;flex-direction:column;}
+  /* drop the trailing gap under the last feature, so the row ends level with the sign-in card */
+  .top-row:has(> .employee-communication-sec) .feature-list li:last-child{margin-bottom:0;}
+}
+
+/* tablet and phone: full width below the sign-in card */
+@media (max-width:991.98px){
+  .top-row > .employee-communication-sec{display:block;flex:1 1 100%;max-width:100%;}
+  .top-row > .employee-communication-sec .help-col{width:100%;max-width:none;}
+}
+
+/* tablet: help items sit side by side */
+@media (min-width:600px) and (max-width:991.98px){
+  .employee-communication-sec .help-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .employee-communication-sec .help-card h3{grid-column:1 / -1;}
+}
+
+@keyframes help-pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,181,54,.6);}
+  70%,100%{box-shadow:0 0 0 16px rgba(255,181,54,0);}
+}
+@media (prefers-reduced-motion:reduce){
+  .employee-communication-sec .help-card h3::before{animation:none;}
+  .employee-communication-sec .help-item,
+  .employee-communication-sec .help-item *,
+  .employee-communication-sec .help-item::after{transition:none !important;}
+}
+
+/* narrow desktop and very small phones: icon moves above the copy */
+@media (max-width:359.98px), (min-width:992px) and (max-width:1199px){
+  .employee-communication-sec .help-item{flex-direction:column;gap:8px;padding:12px 12px 12px 14px;}
+}
 
 .status-box{
   margin-top:22px;background:#F2F9F4;border:1px solid #DCEBE0;
@@ -478,6 +579,8 @@ a {
 
 /* ---- small phones ---- */
 @media (max-width:479.98px){
+  /* the 300px minimum set for tablets is wider than a 320px screen */
+  .welcome-col{min-width:0;}
   .welcome-title{font-size:24px;}
 
   /* stop "Remember me" and "Forgot password?" from colliding */

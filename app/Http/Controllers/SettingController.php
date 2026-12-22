@@ -1392,9 +1392,7 @@ class SettingController extends Controller
 
     public function msha_form_settings()
     {
-        $data['page_title'] = "Settings";
-        $data['msha_form_setting'] = MshaFormSetting::first();
-        return view('settings.msha_form_setting', $data);
+        return redirect()->route('settings.index');
     }
 
     public function msha_form_settings_update(Request $request)

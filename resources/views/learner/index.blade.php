@@ -114,15 +114,6 @@
                 </div>
 
                 <div class="all-filter-group">
-                    <label><i class="ti ti-adjustments"></i> Filter by Import</label>
-                    <select name="filter_import[]" id="filter_import" class="form-control select2"
-                        onchange="applyFilters()" data-placeholder="Select Import">
-                        <option value="all">All Import</option>
-                        <option value="1">Imported</option>
-                    </select>
-                </div>
-
-                <div class="all-filter-group">
                     <label><i class="ti ti-adjustments"></i> Filter by Status</label>
                     <select name="filter_status[]" id="filter_status[]" class="form-control select2"
                         onchange="applyFilters()" data-placeholder="Select Status">
@@ -130,17 +121,6 @@
                         <option value="0">Inactive</option>
                         <option value="1">Active</option>
                         <option value="2">Unverified</option>
-                    </select>
-                </div>
-
-                <div class="all-filter-group">
-                    <label><i class="ti ti-adjustments"></i> Filter by Scheduling Role</label>
-                    <select name="filter_scheduling_role[]" id="filter_scheduling_role" class="form-control select2"
-                        onchange="applyFilters()" data-placeholder="Select Scheduling Role">
-                        <option value="all">All Scheduling Roles</option>
-                        <option value="scheduling_admin">Admin</option>
-                        <option value="scheduling_manager">Manager</option>
-                        <option value="scheduling_clerk">Clerk/Supervisor</option>
                     </select>
                 </div>
 
@@ -196,13 +176,11 @@
                                         <th scope="col">{{ __('Job Title') }}</th>
                                         <th scope="col">{{ __('Site') }}</th>
                                         <th scope="col">{{ __('Department') }}</th>
-                                        <th scope="col">{{ __('Certificates') }}</th>
                                         <th scope="col">{{ __('Company') }}</th>
                                         <th scope="col">{{ __('Group') }}</th>
                                         {{-- <th scope="col">{{ __('Categories') }}</th>
                                         <th scope="col">{{ __('Enrollment') }}</th>
                                         <th scope="col">{{ __('Last Activity') }}</th> --}}
-                                        <th scope="col">{{ __('Imported') }}</th>
                                         <th scope="col">{{ __('Status') }}</th>
                                         <th scope="col">{{ __('Action') }}</th>
                                     </tr>
@@ -423,31 +401,6 @@
                                             </div>
                                         </div>
 
-                                    </div>
-                                </div>
-                                <div class="mb-3">
-                                    <label>Select Scheduling Role(s): <span>*</span></label>
-                                    <button type="button" id="clearRadio"
-                                        class="btn btn-secondary btn-sm">Clear</button>
-
-                                    <div class="status-radio">
-                                        <div class="form-check radio-div">
-                                            <input type="radio" name="scheduling_role" value="scheduling_admin"
-                                                id="chkAdmin" class="form-check-input">
-                                            <label for="chkAdmin" class="form-check-label">Admin</label>
-                                        </div>
-                                        <div class="form-check radio-div">
-                                            <input type="radio" name="scheduling_role" value="scheduling_manager"
-                                                id="chkManager" class="form-check-input">
-                                            <label for="chkManager" class="form-check-label">Manager</label>
-                                        </div>
-                                        <div class="form-check radio-div">
-                                            <input type="radio" name="scheduling_role" value="scheduling_clerk"
-                                                id="chkClerk" class="form-check-input">
-                                            <label for="chkClerk" class="form-check-label">
-                                                Clerk/Supervisor</label>
-                                        </div>
-                                        <span class="text-danger error-text status_error"></span>
                                     </div>
                                 </div>
                                 <div class="mb-3" id="mshaIdField" style="display: none;">
@@ -729,9 +682,7 @@
                 d.filter_company = $('select[name="filter_company[]"]').val();
                 d.filter_site = $('select[name="filter_site[]"]').val();
                 d.filter_room = $('select[name="filter_room[]"]').val();
-                d.filter_import = $('select[name="filter_import[]"]').val();
                 d.filter_status = $('select[name="filter_status[]"]').val();
-                d.filter_scheduling_role = $('select[name="filter_scheduling_role[]"]').val();
             }
         },
         columns: [{
@@ -786,13 +737,6 @@
                 orderable: false
             },
             {
-                data: 'certificate_status',
-                name: 'certificate_status',
-                searchable: true,
-                orderable: false
-
-            },
-            {
                 data: 'company',
                 name: 'company',
                 searchable: true,
@@ -821,13 +765,6 @@
             //     name: 'updated_at',
             //     searchable: true
             // },
-            {
-                data: 'imported',
-                name: 'imported',
-                orderable: true,
-                searchable: true
-            },
-
             {
                 data: 'status',
                 name: 'status',
@@ -1372,9 +1309,6 @@
             $(this).valid();
         });
 
-        $('input[name="scheduling_role"]').on('change', function() {
-            $('#mshaIdField').show(); // Hide mshaIdField
-        });
         // Set total records count for listing
         $('#users').on('xhr.dt', function(e, settings, json, xhr) {
             $('#filtered_users_count').text('(' + json.filteredCount +
@@ -1430,9 +1364,7 @@
                 loadCompanies(selectedCompany || user.company_id);
                 //
                 $('input[name="status"][value="' + user.status + '"]').prop('checked', true);
-                $('input[name="scheduling_role"][value="' + user.scheduling_role + '"]').prop(
-                    'checked', true);
-                if (user.scheduling_role || user.user_msha_id) {
+                if (user.user_msha_id) {
                     $('#mshaIdField').show();
                 } else {
                     $('#mshaIdField').hide();
@@ -1629,11 +1561,6 @@
         });
     }
 
-    $('#clearRadio').on('click', function() {
-        $('input[name="scheduling_role"]').prop('checked', false);
-        $('#mshaIdField').hide();
-    });
-
     $('#clearSiteBtn').on('click', function() {
         $('#primaryLocationId').val('').trigger('change');
     });
@@ -1726,7 +1653,6 @@
                 $('#contractorFields').hide();
                 positionEmailField(learnerType);
                 togglePasswordRequired(learnerType);
-                $('input[name="scheduling_role"]').prop('checked', false);
                 toggleSiteDeptJobRequired(true);
 
             } else if (learnerType == 3) {
@@ -1743,7 +1669,6 @@
                 $('#hourlyEmployeeFields').hide();
                 positionEmailField(learnerType);
                 togglePasswordRequired(learnerType);
-                $('input[name="scheduling_role"]').prop('checked', false);
                 toggleSiteDeptJobRequired(false);
                 // Clear Site
                 $('#primaryLocationId').val('').trigger('change');

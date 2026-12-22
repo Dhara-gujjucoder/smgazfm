@@ -16,7 +16,8 @@
 @endsection
 @section('content')
     {{-- dd(auth()->user()->roles) --}}
-    @if (auth()->user()->hasRole('scheduling_clerk'))
+    {{-- Class scheduling content hidden from learner dashboard --}}
+    @if (false && auth()->user()->hasRole('scheduling_clerk'))
         <div class="page-title new-boxsec mb-4 cer-table-sec clerk-certificate-listing ">
             <div class="status-legend">
                 <div class="legend-box legend-expired sub-title-sec">

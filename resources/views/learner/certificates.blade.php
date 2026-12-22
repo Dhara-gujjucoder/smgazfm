@@ -10,8 +10,11 @@
 @endsection
 
 <div class="dashboard-middle-wrapper certificate-sec-part">
-    {{-- @include('learner.learner_profile_top', $learner) --}}
+    <div class="mb-3">
+        @include('learner.learner_profile_top', $learner)
+    </div>
 
+    {{-- Certificate status topbar removed: no certificates to show.
     <div class="mb-3">
         <div
             class="learner-user-profile new-status-boxbg cls-learner-profile-box learner-report-box
@@ -23,7 +26,6 @@
                             alt="{{ $learner->name }}"></div>
 
                     <h6>{{ $learner->name }}</h6>
-                    {{-- <p>{{ $learner->email }}</p> --}}
                     <span class="profile-info-details">
                         @if ($learner->learner_type == '2')
                             <i class="ti ti-id"></i>
@@ -109,30 +111,19 @@
                     class="{{ request()->routeIs('learners.show') || request()->routeIs('learner.activity') ? 'cls-active' : '' }}">
                     <a href="{{ route('learners.show', $learner->id) }}"><i class="ti ti-file-search"></i>Analysis</a>
                 </li>
-                    <li class="{{ request()->routeIs('learner.training_report') ? 'cls-active' : '' }}">
-                        <a href="{{ route('learner.training_report', $learner->id) }}"><i class="ti ti-file-analytics"></i>
-                            Training Report</a>
-                    </li>
                     <li
                         class="{{ request()->routeIs('learner.certificates') || request()->routeIs('learner.learning_certificate') || request()->routeIs('learner.archived_certificates') ? 'cls-active' : '' }}">
                         <a href="{{ route('learner.certificates', $learner->id) }}"><i class="ti ti-certificate"></i>
                             Certificates</a>
                     </li>
-                    @if ($learner->learner_type != 2 || $learner->resource_document_learner()->exists())
-                    <li class="{{ request()->routeIs('learner.documents') ? 'cls-active' : '' }}">
-                        <a href="{{ route('learner.documents', $learner->id) }}"><i class="ti ti-bookmarks"></i>
-                            Documents</a>
-                    </li>
-                    @endif
-                <!-- @if ($learner->hasRole('learner')) -->
-                <!-- @endif -->
             </ul>
         </div>
     </div>
+    --}}
 </div>
 
 <div class="common-wrap-box certificate-sec-part">
-    <div class="rep-tabs w-fit-content">
+    {{-- <div class="rep-tabs w-fit-content">
         <ul>
             <li><a href="{{ route('learner.certificates', $learner->id) }}" class="active"><i
                         class="ti ti-activity-heartbeat"></i>Task Training</a></li>
@@ -143,12 +134,12 @@
                         class="ti ti-file-certificate"></i>
                     Archived Certificates</a></li>
         </ul>
-    </div>
+    </div> --}}
 
     <div class="filter-flex-w">
         <div class="course-filter">
             <!-- @include('filters.course_filter', $courses) -->
-            <div class="all-filter-group multifilter w250">
+            {{-- <div class="all-filter-group multifilter w250">
                 <label for="filter_expire" class="form-label"><i class="ti ti-adjustments"></i>Expired Type</label>
                 <select name="filter_expire_type" id="filter_expire_type" class="form-select select2">
                     <option value="all">All</option>
@@ -170,22 +161,22 @@
                 <label for="filter_expire" class="form-label">To Expire date</label>
                 <input type="text" class="form-control d-block datepicker" id="to_filter_expire"
                     name="training_requirements_completed_date">
-            </div>
+            </div> --}}
 
-            <div class="addnew-certbtn"><button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
+            {{-- <div class="addnew-certbtn"><button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
                     Apply
-                </button></div>
+                </button></div> --}}
             <div class="rep-btn">
                 <button type="button" class="table-sm-btn big-btn whiteborder-btn" id="exportExcel"><i
                         class="ti ti-file-export"></i> Export </button>
             </div>
         </div>
-        <div class="addnew-certbtn"><a href="javascript:void(0)" class="table-sm-btn big-btn bluebg"
+        {{-- <div class="addnew-certbtn"><a href="javascript:void(0)" class="table-sm-btn big-btn bluebg"
                 data-bs-toggle="modal" data-bs-target="#addNewCertificate"><i class="ti ti-plus"></i> Add
-                New Certificates</a></div>
+                New Certificates</a></div> --}}
     </div>
 
-    <div class="legend-bg">
+    {{-- <div class="legend-bg">
         <div class="legend-item">
             <div class="legend-color-info green-gred-bg"></div> <!-- legend-red -->
             <span>Expired</span>
@@ -202,7 +193,7 @@
             <div class="legend-color-info greencolorbg"></div> <!-- legend-green -->
             <span>Valid/Never</span>
         </div>
-    </div>
+    </div> --}}
 
     {{-- <div class="dash-recent-activity ">
         <div class="certi-sec">
@@ -676,10 +667,6 @@
     });
 
     const Response = document.getElementById('ResponseTime');
-    var expire_in_this_month = @json($expire_in_this_month);
-    var expire_in_next_month = @json($expire_in_next_month);
-    var expired = @json($expired);
-    var expire_never = @json($expire_never);
     const ResponseTime = new Chart(Response, {
         type: 'doughnut',
         options: {
@@ -688,9 +675,7 @@
                 tooltip: {
                     callbacks: {
                         label: function(tooltipItem) {
-                            let labels = ['This Month', 'Next Month', 'Expired',
-                                'Valid/Never'
-                            ];
+                            let labels = ['Completed', 'Inprogress', 'Notstarted'];
                             let value = tooltipItem.raw;
                             return `${labels[tooltipItem.dataIndex]}: ${value}`;
                         }
@@ -703,17 +688,11 @@
         },
         data: {
             datasets: [{
-                data: [
-                    expired,
-                    expire_in_this_month,
-                    expire_in_next_month,
-                    expire_never
-                ],
+                data: @json([$progress->completed, $progress->in_progress, $progress->not_started]),
                 backgroundColor: [
-                    'rgb(217, 45, 32)', //red
-                    'rgb(232, 117, 22)', //orange   
-                    'rgb(244, 161, 28)', //yellow
-                    'rgb(22, 134, 83)' //valid,
+                    'rgb(22, 134, 83)',
+                    'rgb(244, 161, 28)',
+                    'rgb(107, 114, 128)',
                 ],
                 borderWidth: 1, // Slight border for a crisp look
                 // hoverOffset: 20,
