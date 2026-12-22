@@ -20,7 +20,8 @@
                 profile-green-box
             @else
                 profile-default-box @endif  --}}
-            {{ learner_profile_box_color($certificate_status, $learner->hasRole('learner')) }}
+            {{-- {{ learner_profile_box_color($certificate_status, $learner->hasRole('learner')) }} --}}
+            profile-default-box
                 ">
 
     <div class="profile_info">

@@ -54,17 +54,17 @@ class AllCertificateController extends Controller
 
             return DataTables::of($query)
                 ->addIndexColumn()
-                ->setRowClass(function ($row) {
-                    return match ((int) $row->status) {
-                        1 => 'table-greenbg',   /* valid(1) */
-                        2 => 'table-orangebg',  /* Expire in this month(2) */
-                        3 => 'table-yellowbg',  /* Expire in next month(3) */
-                        4 => 'table-redbg',     /* expired(4) */
-                        5 => 'table-greenbg',   /* Never Expire(5) */
-                        6 => 'table-graybg',    /* Archived(6) */
-                        default => 'profile-default-box',
-                    };
-                })
+                // ->setRowClass(function ($row) {
+                //     return match ((int) $row->status) {
+                //         1 => 'table-greenbg',   /* valid(1) */
+                //         2 => 'table-orangebg',  /* Expire in this month(2) */
+                //         3 => 'table-yellowbg',  /* Expire in next month(3) */
+                //         4 => 'table-redbg',     /* expired(4) */
+                //         5 => 'table-greenbg',   /* Never Expire(5) */
+                //         6 => 'table-graybg',    /* Archived(6) */
+                //         default => 'profile-default-box',
+                //     };
+                // })
                 ->addColumn('file_path', function ($row) {
                     $encryptedId = encrypt($row->id);
                     $url = route('specific-certificate.download', $encryptedId);

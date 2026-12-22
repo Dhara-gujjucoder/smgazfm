@@ -11,7 +11,7 @@
     <div class="dashboard-middle-wrapper certificate-sec-part">
         <div class="filter-flex-w">
             <div class="course-filter ceritificate-filter-section">
-                <div class="all-filter-group multifilter w250">
+                {{-- <div class="all-filter-group multifilter w250">
                     <label for="filter_training_type" class="form-label"><i class="ti ti-adjustments"></i>Training Type</label>
                     <select name="filter_training_type" id="filter_training_type" class="form-select select2">
                         <option value="all">All</option>
@@ -60,7 +60,7 @@
                     <label for="filter_expire" class="form-label">To Expire date</label>
                     <input type="text" class="form-control d-block datepicker" id="to_filter_expire"
                         name="training_requirements_completed_date">
-                </div>
+                </div> --}}
 
                 <!-- <div class="addnew-certbtn">
                     <button type="button" class="table-sm-btn big-btn bluebg" id="applyFilter">
@@ -72,21 +72,21 @@
                             class="ti ti-file-export"></i> Export </button>
                 </div>
 
-                <div class="all-filter-group filter_task_type multifilter w250" style="display:none;">
+                {{-- <div class="all-filter-group filter_task_type multifilter w250" style="display:none;">
                     <label for="filter_task_type" class="form-label"><i class="ti ti-adjustments"></i>MSHA Type</label>
                     <select name="filter_task_type" id="filter_task_type" class="form-select select2">
                         <option value="all">All</option>
                         <option value="1">New Minor Training (MSHA)</option>
                         <option value="2">Annual Refresher Training (MSHA)</option>
                     </select>
-                </div>
+                </div> --}}
             </div>
             <!-- <div class="addnew-certbtn"><a href="" class="table-sm-btn big-btn bluebg"><i class="ti ti-plus"></i> Add
                     New Certificates</a></div> -->
         </div>
     </div>
 
-    <div class="legend-bg">
+    {{-- <div class="legend-bg">
         <div class="legend-item">
             <div class="legend-color-info green-gred-bg legend-red"></div> <!-- legend-red -->
             <span>Expired</span>
@@ -107,7 +107,7 @@
             <div class="legend-color-info gray-gred-bg"></div>
             <span>Archived</span>
         </div>
-    </div>
+    </div> --}}
 
     <div class="dash-recent-activity">
         <div class="camp-tab-dark-color cer-table-sec commontable invoice-table tablesection">

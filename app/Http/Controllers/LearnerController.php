@@ -1233,17 +1233,17 @@ class LearnerController extends Controller
 
             return DataTables::of($query)
                 ->addIndexColumn()
-                ->setRowClass(function ($row) {
-                    return match ((int) $row->status) {
-                        1 => 'table-greenbg',   /* valid(1) */
-                        2 => 'table-orangebg',  /* Expire in this month(2) */
-                        3 => 'table-yellowbg',  /* Expire in next month(3) */
-                        4 => 'table-redbg',     /* expired(4) */
-                        5 => 'table-greenbg',   /* Never Expire(5) */
-                        6 => 'table-graybg',    /* Archived(6) */
-                        default => 'profile-default-box',
-                    };
-                })
+                // ->setRowClass(function ($row) {
+                //     return match ((int) $row->status) {
+                //         1 => 'table-greenbg',   /* valid(1) */
+                //         2 => 'table-orangebg',  /* Expire in this month(2) */
+                //         3 => 'table-yellowbg',  /* Expire in next month(3) */
+                //         4 => 'table-redbg',     /* expired(4) */
+                //         5 => 'table-greenbg',   /* Never Expire(5) */
+                //         6 => 'table-graybg',    /* Archived(6) */
+                //         default => 'profile-default-box',
+                //     };
+                // })
                 ->addColumn('title', function ($row) {
                     $title = $row->title;
                     return $title;
@@ -1321,9 +1321,9 @@ class LearnerController extends Controller
 
             return DataTables::of($query)
                 ->addIndexColumn()
-                ->setRowClass(function ($row) {
-                    return 'table-graybg';
-                })
+                // ->setRowClass(function ($row) {
+                //     return 'table-graybg';
+                // })
                 ->addColumn('title', function ($row) {
                     return $row->title;
                 })
@@ -1377,16 +1377,16 @@ class LearnerController extends Controller
                 });   //query();
             return DataTables::of($query)
                 ->addIndexColumn()
-                ->setRowClass(function ($row) {
-                    return match ((int) $row->status) {
-                        1 => 'table-greenbg',   /* valid(1) */
-                        2 => 'table-orangebg',  /* Expire in this month(2) */
-                        3 => 'table-yellowbg',  /* Expire in next month(3) */
-                        4 => 'table-redbg',     /* expired(4) */
-                        5 => 'table-greenbg',   /* Never Expire(5) */
-                        default => 'profile-default-box',
-                    };
-                })
+                // ->setRowClass(function ($row) {
+                //     return match ((int) $row->status) {
+                //         1 => 'table-greenbg',   /* valid(1) */
+                //         2 => 'table-orangebg',  /* Expire in this month(2) */
+                //         3 => 'table-yellowbg',  /* Expire in next month(3) */
+                //         4 => 'table-redbg',     /* expired(4) */
+                //         5 => 'table-greenbg',   /* Never Expire(5) */
+                //         default => 'profile-default-box',
+                //     };
+                // })
                 ->editColumn('date', function ($row) {
                     return $row->created_at->format('d M Y');
                 })
