@@ -803,6 +803,8 @@ a.addtofav {color: var(--white-font) !important;}
 		width: 100%;
 	}
 
+	.header-logo { width: 180px; }
+
 }
 
 @media (max-width: 767px) {
@@ -820,29 +822,32 @@ a.addtofav {color: var(--white-font) !important;}
 	.learn-header-main { grid-template-columns: 1fr; }
 	.learn-header-main h1 { font-size: 28px; }
 
+	.header-logo { width: 140px; }
+	
 }
 
 @media (max-width: 575px) {
 	.title-dur-due .dur-due-box {
 		gap: 15px;
 	}
-
+	
 	.title-dur-due .dur-due-box .com-down-col {
 		gap: 3px;
 		font-size: 11px;
 	}
-
+	
 	.title-dur-due .dur-due-box .com-down-col img {
 		width: 18px;
 	}
-
+	
 	.title-dur-due .dur-due-box .head-form-icon {
 		height: 14px;
 	}
-
+	
 	.title-dur-due .dur-due-box .head-form-icon img {
 		width: 14px;
 	}
+	.header-logo { width: 120px; }
 }
 
 @media (max-width: 400px) {
