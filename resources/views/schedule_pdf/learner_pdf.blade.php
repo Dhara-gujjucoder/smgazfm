@@ -441,7 +441,7 @@
                                             <td>
                                                 <span class="uname">Bhavik Gondaliya</span>
                                                 <span class="uemail">bhavikg.gc+13@gmail.com</span>
-                                                <span class="ubadge">Salaried Employees</span>
+                                                <span class="ubadge d-none">Salaried Employees</span>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -460,7 +460,7 @@
                                             <td>
                                                 <span class="uname">Bhavik Gondaliya</span>
                                                 <span class="uemail">bhavikg.gc+13@gmail.com</span>
-                                                <span class="ubadge">Salaried Employees</span>
+                                                <span class="ubadge d-none">Salaried Employees</span>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -479,7 +479,7 @@
                                             <td>
                                                 <span class="uname">Bhavik Gondaliya</span>
                                                 <span class="uemail">bhavikg.gc+13@gmail.com</span>
-                                                <span class="ubadge">Salaried Employees</span>
+                                                <span class="ubadge d-none">Salaried Employees</span>
                                             </td>
                                         </tr>
                                     </tbody>

@@ -718,7 +718,7 @@
                     <div class="modal-body">
                         @csrf
                         <input type="hidden" name="learner_id" id="learner_id">
-                        <div class="mb-3">
+                        <div class="mb-3 d-none">
 
                             {{-- @if (auth()->user()->hasRole('manager')) style="visibility:hidden;height:0;" @endif --}}
                             <div class="status-radio">
@@ -1829,9 +1829,7 @@
                          }
 
                          // Learner type badge — same class pattern as training_view_list: "badge {type_text_lowercased}"
-                         const typeBadge = l.learner_type_text ?
-                             `<div class="learner-type"><span class="badge ${l.learner_type_text.toLowerCase()}">${l.learner_type_text}</span></div>` :
-                             '';
+                         const typeBadge = '';
 
                          // Hourly employees show payroll ID; others show email
                          const contact = l.learner_type == 2 ?
@@ -2610,10 +2608,6 @@
                  ignore: "#inline_company_name, #company_select",
                  rules: {
                      payroll_id: {
-                         required: function() {
-                             return $("#learnerForm input[name=learner_type]:checked").val() >
-                                 0; // Required only if learner_id is empty
-                         },
                          minlength: 6,
                          remote: {
                              url: "{{ route('check-payroll_id') }}", // Update this with your route to check email existence
@@ -2686,7 +2680,6 @@
                  },
                  messages: {
                      payroll_id: {
-                         required: "The Payroll ID field is required",
                          remote: "Payroll ID is already taken",
                          minlength: "The minimum allowed length is 6 digits",
                      },

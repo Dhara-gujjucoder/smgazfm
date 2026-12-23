@@ -27,7 +27,7 @@
                 <tr>
                     <th scope="col">{{ __('Name') }}</th>
                     <th scope="col">{{ __('Email') }}</th>
-                    <th scope="col">{{ __('Learner Type')}}</th>
+                    <th scope="col" class="d-none">{{ __('Learner Type')}}</th>
                               <th scope="col">{{ __('Company')}}</th>
                     <th scope="col">{{ __('Group') }}</th>
                     <th scope="col">{{ __('Enrollment') }}</th>

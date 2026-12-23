@@ -42,11 +42,11 @@
                 @endif
             </span>
 
-            @if ($learner?->parent_location)
+            @if ($learner?->siteTitles())
                 <div class="mt-2">
                     Location:
-                    <span> {{ $learner?->parent_location?->title ?? '' }}  -&gt; <span>
-                            {{ $learner?->department?->title ?? '' }}</span>
+                    <span> {{ $learner->siteTitles() }}  -&gt; <span>
+                            {{ $learner->departmentTitles() }}</span>
                     </span>
                 </div>
 
@@ -121,7 +121,7 @@
     </div>
     <div class="badge-grp ms-auto d-flex flex-column gap-2">
         @if ($learner->learner_type !== null)
-            <span class="badge {{ strtolower($learner->learner_type_text) }}">{{ $learner->learner_type_text }}</span>
+            <span class="badge d-none {{ strtolower($learner->learner_type_text) }}">{{ $learner->learner_type_text }}</span>
         @endif
     </div>
 </div>

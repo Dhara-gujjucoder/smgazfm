@@ -63,7 +63,7 @@
             <div class="badge-grp ms-auto d-flex flex-column gap-2">
                 @if ($learner->learner_type !== null)
                     <span
-                        class="badge {{ strtolower($learner->learner_type_text) }}">{{ $learner->learner_type_text }}</span>
+                        class="badge d-none {{ strtolower($learner->learner_type_text) }}">{{ $learner->learner_type_text }}</span>
                 @endif
             </div>
         </div>

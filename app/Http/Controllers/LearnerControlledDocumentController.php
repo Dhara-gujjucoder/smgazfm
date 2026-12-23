@@ -262,8 +262,8 @@ class LearnerControlledDocumentController extends Controller
                 ? (int) $user->learner_type === 2
                 : (int) $user->learner_type === 1,
             'contractor_type' => in_array((int) $user->learner_type, [0, 3], true),
-            'site' => in_array((int) $user->primary_location_id, $ids, true),
-            'department' => in_array((int) $user->dept_id, $ids, true),
+            'site' => (bool) array_intersect($user->siteIdList(), $ids),
+            'department' => (bool) array_intersect($user->departmentIdList(), $ids),
             'group' => $ids && $user->groups()->whereIn('groups.id', $ids)->exists(),
             'individual_user' => in_array((int) $user->id, $ids, true),
             default => false,

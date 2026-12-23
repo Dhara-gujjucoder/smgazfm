@@ -27,7 +27,7 @@
                 <tr>
                     <th></th>
                     <th>Learner</th>
-                    <th>Learner Type</th>
+                    <th class="d-none">Learner Type</th>
                     <th>Company</th>
                     <th>Courses</th>
                     <th>Date</th>

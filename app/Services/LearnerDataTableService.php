@@ -62,12 +62,12 @@ class LearnerDataTableService
             $query->where('company_id', $request->filter_company);
         }
 
-        if ($request->filter_site != null && $request->filter_site != 'all') {
-            $query->where('primary_location_id', $request->filter_site);
+        if (User::parseIdList($request->filter_site)) {
+            $query->whereMatchesAnyId('primary_location_id', $request->filter_site);
         }
 
-        if ($request->filter_room != null && $request->filter_room != 'all') {
-            $query->where('dept_id', $request->filter_room);
+        if (User::parseIdList($request->filter_room)) {
+            $query->whereMatchesAnyId('dept_id', $request->filter_room);
         }
 
         if ($request->filter_import != null && $request->filter_import != 'all') {
@@ -250,13 +250,13 @@ class LearnerDataTableService
                 $query->orderByRaw('(courses_count + learning_paths_count) ' . $direction);
             })
             ->addcolumn('site', function ($row) {
-                return $row->parent_location->title ?? '-';
+                return $row->siteTitles() ?: '-';
             })
             // ->addcolumn('room', function ($row) {
             //     return $row->child_location->title ?? '-';
             // })
             ->addcolumn('department', function ($row) {
-                return $row->department->title ?? '-';
+                return $row->departmentTitles() ?: '-';
             })
             ->addcolumn('job_title', function ($row) {
                 return !empty($row->job_title) ? $row->job_title : '-';

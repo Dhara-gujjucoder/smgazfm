@@ -4366,6 +4366,10 @@ class TrainingSchedulerController extends Controller
 
     public function learnerAddandEnroll(Request $request)
     {
+        $request->merge([
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
+        ]);
+
         $request->validate([
             'payroll_id' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
@@ -4387,7 +4391,7 @@ class TrainingSchedulerController extends Controller
         }
 
         $user = User::create([
-            'payroll_id' => $request->payroll_id,
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'name' => trim($request->first_name . ' ' . $request->last_name),

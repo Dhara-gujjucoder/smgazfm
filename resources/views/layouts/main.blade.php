@@ -54,6 +54,11 @@
             max-width: 290px;
             /* Optional: limit column width */
         }
+
+        .learner-type,
+        .filter_learner_type {
+            display: none !important;
+        }
     </style>
     @yield('custom_style')
 </head>
@@ -203,7 +208,7 @@
                                             <a href="${getLearnerRoute(learner.id)}">
                                                 <div class="ser-list-img search-tab-icon"><img src="${getProfileImage(learner.profile_path, learner.name)}"/></div>
                                                 <div class="ser-list-info-title">
-                                                <h6><span>${learner.name} ${learner.learner_type == 0 ? '(External Contractors)' : learner.learner_type == 1 ? '(Salaried Employees)' : learner.learner_type == 2 ? '(Hourly Employee)' : learner.learner_type == 3 ? '(Internal Contractors)' : ''}</span></h6>
+                                                <h6><span>${learner.name}</span></h6>
                                                 </div>
                                             </a>
                                         </div>

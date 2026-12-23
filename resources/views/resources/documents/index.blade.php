@@ -74,7 +74,7 @@
                 <div class="note-box mx-auto"><strong>Note: </strong>You can share documents for acknowledgment with
                     learners and external contractors.
                 </div>
-                <div class="m-3 text-center">
+                <div class="m-3 text-center d-none">
                     <div class="form-cls">
                         <div class="form-check radio-divs">
                             <input type="checkbox" name="learner_type[]" value="0" id="learner_type1"
@@ -83,7 +83,7 @@
                         </div>
                         <div class="form-check radio-divs">
                             <input type="checkbox" name="learner_type[]" value="1" id="learner_type2"
-                                class="form-check-input">
+                                class="form-check-input" checked>
                             <label for="learner_type2" class="form-check-label">Employee</label>
                         </div>
                         <div class="form-check radio-divs">
@@ -176,6 +176,7 @@
                             name="search" placeholder="Search document" aria-controls="course"
                             onkeyup="searchDocuments()">
                     </div>
+                    <div class="d-none">
                     <select id="learner_type_search" name="learner_type_search" class="select2"
                         onchange="loadDocuments()" tabindex="-1" aria-hidden="true">
                         <option value="all">All Type</option>
@@ -183,6 +184,7 @@
                         <option value="1">Salaried Employee</option>
                         <option value="3">Internal Contractor</option>
                     </select>
+                    </div>
                     <select id="category_search" name="category_search" class="select2" onchange="loadDocuments()"
                         tabindex="-1" aria-hidden="true">
                         <option value="all">All Categories</option>

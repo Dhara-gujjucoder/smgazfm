@@ -117,7 +117,8 @@
             },
             {
                 data: 'learner_type',
-                name: 'learner_type'
+                name: 'learner_type',
+                visible: false
             },
             {
                 data: 'company',
@@ -187,7 +188,8 @@
             },
             {
                 data: 'learner_type',
-                name: 'learner_type'
+                name: 'learner_type',
+                visible: false
             },
             {
                 data: 'company',
@@ -381,10 +383,6 @@
                                 title: 'Learner'
                             },
                             {
-                                data: 'learner_type',
-                                title: 'Learner Type'
-                            },
-                            {
                                 data: 'company',
                                 title: 'Company'
                             },
@@ -485,10 +483,6 @@
                         columns: [{
                                 data: 'name',
                                 title: 'Learner'
-                            },
-                            {
-                                data: 'learner_type',
-                                title: 'Learner Type'
                             },
                             {
                                 data: 'company',

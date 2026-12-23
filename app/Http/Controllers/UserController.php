@@ -220,16 +220,23 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge([
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
+        ]);
+
         $request->validate([
+            'payroll_id' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'phone' => 'nullable|string|max:255',
             'password' => 'required|min:6|confirmed',
+            'groups' => 'nullable|array',
+            'groups.*' => 'exists:groups,id',
         ]);
 
         $user = User::create([
-            'payroll_id' => $request->payroll_id,
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'name' => trim($request->first_name . ' ' . $request->last_name),
@@ -240,7 +247,6 @@ class UserController extends Controller
                 ? storeImage($request->file('profile_photo'), 'user-avatars', 'profile_' . time())
                 : null,
             'status' => $request->status,
-            'user_msha_id' => $request->user_msha_id ?? null,
             'email_verified_at' => Carbon::now(),
             'created_by' => Auth::id(),
         ]);
@@ -249,12 +255,7 @@ class UserController extends Controller
         $roles = $request->input('role'); // e.g., ['admin', 'editor', 'author']
         $user->syncRoles($roles);
 
-        $user->group_managers()->detach();
-
-        // Assign groups if provided
-        if ($roles == "manager" && $request->has('groups')) {
-            $user->group_managers()->sync($request->groups);
-        }
+        $user->group_managers()->sync($request->input('groups', []));
 
         //Notification
         sendRoleBasedNotification(
@@ -311,16 +312,23 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
+        $request->merge([
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
+        ]);
+
         $request->validate([
+            'payroll_id' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'phone' => 'nullable|string|max:255',
             'password' => 'nullable|min:6|confirmed', // Password is optional
+            'groups' => 'nullable|array',
+            'groups.*' => 'exists:groups,id',
         ]);
 
         $updateData = [
-            'payroll_id' => $request->payroll_id,
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'name' => trim($request->first_name . ' ' . $request->last_name),
@@ -328,7 +336,6 @@ class UserController extends Controller
             'phone' => $request->phone,
             'password' => $request->password ? bcrypt($request->password) : $user->password, // ✅ Only update if provided
             'status' => $request->status,
-            'user_msha_id' => $request->user_msha_id ?? null,
         ];
 
         if ($request->hasFile('profile_photo')) {
@@ -345,11 +352,7 @@ class UserController extends Controller
         // Assigning $request->roles is an array of role ids
         $roles = $request->input('role'); // e.g., ['admin', 'editor', 'author']
         $user->syncRoles($roles);
-        $user->group_managers()->detach();
-        // Assign groups if provided
-        if ($roles == "manager" && $request->has('groups')) {
-            $user->group_managers()->sync($request->groups);
-        }
+        $user->group_managers()->sync($request->input('groups', []));
 
 
         return response()->json(['success' => true, 'message' => 'Admin updated successfully']);
@@ -406,6 +409,10 @@ class UserController extends Controller
 
     public function checkPayrollId(Request $request)
     {
+        if (! $request->filled('payroll_id')) {
+            return response()->json(true);
+        }
+
         $query = User::where('payroll_id', $request->payroll_id);
 
         if ($request->filled('user_id')) {

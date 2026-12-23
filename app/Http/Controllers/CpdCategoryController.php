@@ -27,18 +27,11 @@ class CpdCategoryController extends Controller
             'page_title' => category_type_name(1)
         ];
 
-        $query = Category::from('categories_master as cm')
-            ->join('category_connection as cc', 'cm.id', '=', 'cc.category_id')
-            ->leftJoin('group_users as lgm', function ($join) {
-                $join->on('cc.ref_id', '=', 'lgm.group_id')
-                    ->where('cc.ref_type', '=', 2);
-            })
-            ->where(function ($query) use ($learnerId) {
-                $query->where(function ($q) use ($learnerId) {
-                    $q->where('cc.ref_type', 3)
-                        ->where('cc.ref_id', $learnerId);
-                })->orWhere('lgm.user_id', $learnerId);
-            })
+        $query = apply_learner_category_access(
+            Category::from('categories_master as cm')
+                ->join('category_connection as cc', 'cm.id', '=', 'cc.category_id'),
+            $learnerId
+        )
             ->when(request('search'), function ($query) {
                 $query->where('cm.title', 'like', '%' . request('search') . '%');
             })
@@ -79,18 +72,11 @@ class CpdCategoryController extends Controller
             // 'total_course_count' => (clone $query)->count(),
             'courses' => (clone $query)->orderBy('title', 'asc')->paginate(8),
 
-            'categories' => Category::from('categories_master as cm')
-                ->join('category_connection as cc', 'cm.id', '=', 'cc.category_id')
-                ->leftJoin('group_users as lgm', function ($join) {
-                    $join->on('cc.ref_id', '=', 'lgm.group_id')
-                        ->where('cc.ref_type', '=', 2);
-                })
-                ->where(function ($query) use ($learnerId) {
-                    $query->where(function ($q) use ($learnerId) {
-                        $q->where('cc.ref_type', 3)
-                            ->where('cc.ref_id', $learnerId);
-                    })->orWhere('lgm.user_id', $learnerId);
-                })
+            'categories' => apply_learner_category_access(
+                Category::from('categories_master as cm')
+                    ->join('category_connection as cc', 'cm.id', '=', 'cc.category_id'),
+                $learnerId
+            )
                 ->when(request('search'), function ($query) {
                     $query->where('cm.title', 'like', '%' . request('search') . '%');
                 })

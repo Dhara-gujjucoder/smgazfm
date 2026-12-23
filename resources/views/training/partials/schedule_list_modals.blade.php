@@ -278,7 +278,7 @@
                  <div class="modal-body">
                          @csrf
                          <input type="hidden" name="learner_id" id="learner_id">
-                         <div class="mb-3">
+                         <div class="mb-3 d-none">
 
                              {{-- @if (auth()->user()->hasRole('manager')) style="visibility:hidden;height:0;" @endif --}}
                              <div class="status-radio">

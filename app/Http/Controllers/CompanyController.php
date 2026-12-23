@@ -139,7 +139,7 @@ class CompanyController extends Controller
                 'payroll_id' => $u->payroll_id,
                 'name'       => $u->name,
                 'email'      => $u->email,
-                'department' => $u->department?->title,
+                'department' => $u->departmentTitles() ?: null,
             ]);
 
         $verifiedCompanies = Company::where('verify', 1)

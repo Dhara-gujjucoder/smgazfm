@@ -85,6 +85,86 @@ class User extends Authenticatable implements MustVerifyEmail
         return $query->where('status', 1); //active groups
     }
 
+    public static function parseIdList($value): array
+    {
+        if (is_array($value)) {
+            $value = implode(',', array_map(static fn ($id) => is_array($id) ? implode(',', $id) : $id, $value));
+        }
+
+        if ($value === null || $value === '') {
+            return [];
+        }
+
+        return array_values(array_unique(array_filter(
+            array_map('intval', preg_split('/\s*,\s*/', (string) $value)),
+            static fn ($id) => $id > 0
+        )));
+    }
+
+    public static function implodeIdList($value): ?string
+    {
+        $ids = self::parseIdList($value);
+
+        return $ids ? implode(',', $ids) : null;
+    }
+
+    public function siteIdList(): array
+    {
+        return self::parseIdList($this->getAttributes()['primary_location_id'] ?? null);
+    }
+
+    public function departmentIdList(): array
+    {
+        return self::parseIdList($this->getAttributes()['dept_id'] ?? null);
+    }
+
+    public function siteTitles(): string
+    {
+        $ids = $this->siteIdList();
+        if (! $ids) {
+            return '';
+        }
+
+        $titles = TrainingLocation::whereIn('id', $ids)->pluck('title', 'id');
+
+        return collect($ids)->map(fn ($id) => $titles[$id] ?? null)->filter()->implode(', ');
+    }
+
+    public function departmentTitles(): string
+    {
+        $ids = $this->departmentIdList();
+        if (! $ids) {
+            return '';
+        }
+
+        $departments = Department::with('parentLocation:id,title')->whereIn('id', $ids)->get()->keyBy('id');
+
+        return collect($ids)->map(function ($id) use ($departments) {
+            $department = $departments[$id] ?? null;
+            if (! $department) {
+                return null;
+            }
+
+            $siteTitle = $department->parentLocation?->title;
+
+            return $siteTitle ? $department->title.' ('.$siteTitle.')' : $department->title;
+        })->filter()->implode(', ');
+    }
+
+    public function scopeWhereMatchesAnyId($query, string $column, $ids)
+    {
+        $ids = self::parseIdList($ids);
+        if (! $ids) {
+            return $query;
+        }
+
+        return $query->where(function ($inner) use ($column, $ids) {
+            foreach ($ids as $id) {
+                $inner->orWhereRaw('FIND_IN_SET(?, '.$column.')', [$id]);
+            }
+        });
+    }
+
     /**
      * External contractors by learner_type (includes former learners converted to admin).
      */

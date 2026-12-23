@@ -1364,10 +1364,10 @@ class ControlledDocumentController extends Controller
             'salaried_employees' => $this->learnerQuery()->where('learner_type', 1)->orderBy('name')->get($columns),
             'contractors' => $this->learnerQuery()->whereIn('learner_type', [0, 3])->orderBy('name')->get($columns),
             'sites' => $targetIds
-                ? $this->learnerQuery()->whereIn('primary_location_id', $targetIds)->orderBy('name')->get($columns)
+                ? $this->learnerQuery()->whereMatchesAnyId('primary_location_id', $targetIds)->orderBy('name')->get($columns)
                 : collect(),
             'departments' => $targetIds
-                ? $this->learnerQuery()->whereIn('dept_id', $targetIds)->orderBy('name')->get($columns)
+                ? $this->learnerQuery()->whereMatchesAnyId('dept_id', $targetIds)->orderBy('name')->get($columns)
                 : collect(),
             'groups' => $this->groupLearners($targetIds, $columns),
             'individual_users' => $targetIds
@@ -1407,10 +1407,10 @@ class ControlledDocumentController extends Controller
             'salaried_employees' => $this->learnerQuery()->where('learner_type', 1)->count(),
             'contractors' => $this->learnerQuery()->whereIn('learner_type', [0, 3])->count(),
             'sites' => $targetIds
-                ? $this->learnerQuery()->whereIn('primary_location_id', $targetIds)->count()
+                ? $this->learnerQuery()->whereMatchesAnyId('primary_location_id', $targetIds)->count()
                 : 0,
             'departments' => $targetIds
-                ? $this->learnerQuery()->whereIn('dept_id', $targetIds)->count()
+                ? $this->learnerQuery()->whereMatchesAnyId('dept_id', $targetIds)->count()
                 : 0,
             'groups' => $this->groupLearnerCount($targetIds),
             'individual_users' => $targetIds
@@ -1488,20 +1488,20 @@ class ControlledDocumentController extends Controller
 
         $siteUserCounts = collect();
         if ($siteIds->isNotEmpty()) {
-            $siteUserCounts = $this->learnerQuery()
-                ->whereIn('primary_location_id', $siteIds)
-                ->selectRaw('primary_location_id, COUNT(*) as aggregate')
-                ->groupBy('primary_location_id')
-                ->pluck('aggregate', 'primary_location_id');
+            foreach ($siteIds as $siteId) {
+                $siteUserCounts[$siteId] = $this->learnerQuery()
+                    ->whereMatchesAnyId('primary_location_id', [$siteId])
+                    ->count();
+            }
         }
 
         $departmentUserCounts = collect();
         if ($departmentIds->isNotEmpty()) {
-            $departmentUserCounts = $this->learnerQuery()
-                ->whereIn('dept_id', $departmentIds)
-                ->selectRaw('dept_id, COUNT(*) as aggregate')
-                ->groupBy('dept_id')
-                ->pluck('aggregate', 'dept_id');
+            foreach ($departmentIds as $departmentId) {
+                $departmentUserCounts[$departmentId] = $this->learnerQuery()
+                    ->whereMatchesAnyId('dept_id', [$departmentId])
+                    ->count();
+            }
         }
 
         $groupUserCounts = [];

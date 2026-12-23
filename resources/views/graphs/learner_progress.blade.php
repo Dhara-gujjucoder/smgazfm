@@ -34,7 +34,7 @@
                                 </select>
                             </div>
 
-                            <div class="all-filter-group">
+                            <div class="all-filter-group d-none">
                                 <label><i class="ti ti-adjustments"></i> Filter by Type</label>
                                 <select name="filter_learner_type" id="filter_learner_type" class="form-control select2"
                                     data-placeholder="Select Type">
@@ -78,8 +78,7 @@
                     </div>
                     <div class="filters_Applied">
                         <div class="note-box">
-                            Filters applied: {{ $filter_date_range }} • Company: {{ $filter_company_name }} • Learner Type:
-                            {{ $filter_learner_type }}
+                            Filters applied: {{ $filter_date_range }} • Company: {{ $filter_company_name }}
                         </div>
                     </div>
                 </form>
@@ -160,7 +159,7 @@
 
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-6">
+                <div class="col-md-6 col-lg-6 d-none">
                     <div class="chart-box leaner-cls lms-learner-chart-2">
                         <h3 class="chart-title">Average Spent Time by Learner Type</h3>
                         <p class="chart-sub">Compare learning efficiency across different learner types</p>

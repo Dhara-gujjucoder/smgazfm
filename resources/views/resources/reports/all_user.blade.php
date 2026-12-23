@@ -83,7 +83,7 @@
                     </div>
                     <div class="ms-auto">
                         <span
-                            class="badge {{ strtolower($user?->learner_type_text) }}">{{ $user?->learner_type_text }}</span>
+                            class="badge d-none {{ strtolower($user?->learner_type_text) }}">{{ $user?->learner_type_text }}</span>
 
                         {{-- @if (learnerTypeGet($user?->learner_type) == 'External Contractor')
                             <span class="badge contractor">{{ learnerTypeGet($user?->learner_type) }}</span>

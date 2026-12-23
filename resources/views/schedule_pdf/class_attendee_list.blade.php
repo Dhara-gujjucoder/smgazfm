@@ -601,7 +601,7 @@ table.sigs td:last-child {
                                                         @endif
                                                     </span>
                                                     <span
-                                                        class="ubadge {{ strtolower($learner->learners?->learner_type_text) }}">{{ $learner->learners?->learner_type_text }}</span>
+                                                        class="ubadge d-none {{ strtolower($learner->learners?->learner_type_text) }}">{{ $learner->learners?->learner_type_text }}</span>
                                                 </td>
                                             </tr>
                                         </tbody>

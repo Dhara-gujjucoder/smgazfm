@@ -117,7 +117,7 @@
                         <th>Title</th>
                         <th>Learner Name</th>
                         <th>Email</th>
-                        <th>Learner Type</th>
+                        <th class="d-none">Learner Type</th>
                         <th>Type</th>
                         <th>Issue Date</th>
                         <th>Expiry Date</th>
@@ -203,8 +203,9 @@
             {
                 data: 'learner_type',
                 name: 'learner_type',
-                searchable: true,
+                searchable: false,
                 orderable: false,
+                visible: false,
             },
             {
                 data: 'type',
@@ -308,10 +309,6 @@
                         {
                             data: 'email',
                             title: 'Email'
-                        },
-                        {
-                            data: 'learner_type',
-                            title: 'Learner Type'
                         },
                         {
                             data: 'type',

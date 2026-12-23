@@ -970,7 +970,7 @@
                  <div class="modal-body">
                          @csrf
                          <input type="hidden" name="learner_id" id="learner_id">
-                         <div class="mb-3">
+                         <div class="mb-3 d-none">
 
                              {{-- @if (auth()->user()->hasRole('manager')) style="visibility:hidden;height:0;" @endif --}}
                              <div class="status-radio">
@@ -1500,10 +1500,6 @@
          let adminFormvalidator = $("#instructorForm").validate({
              rules: {
                  payroll_id: {
-                     required: function() {
-                         return $("#instructorForm input[name=learner_type]:checked").val() >
-                             0; // Required only if learner_id is empty
-                     },
                      minlength: 6,
                      remote: {
                          url: "{{ route('check-payroll_id') }}", // Update this with your route to check email existence
@@ -1601,7 +1597,6 @@
              },
              messages: {
                  payroll_id: {
-                     required: "The Payroll ID field is required",
                      remote: "Payroll ID is already taken",
                      minlength: "The minimum allowed length is 6 digits",
                  },

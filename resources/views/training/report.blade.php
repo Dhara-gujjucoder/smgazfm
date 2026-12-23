@@ -219,7 +219,7 @@
                             <input type="text" class="form-control d-block" name="learner_search" value=""
                                 placeholder="Search" onkeyup="loadlearnerData()">
                         </div>
-                        <div class="all-filter-group">
+                        <div class="all-filter-group d-none">
                             <label><i class="ti ti-adjustments"></i> Learner Type:</label>
                             <select name="learner_type" class="form-control select2" onchange="loadlearnerData()"
                                 data-placeholder="Select Template">

@@ -35,7 +35,7 @@
                     <tr>
                         <th>Learner</th>
                         @if(!auth()->user()->hasRole('manager'))
-                            <th>Learner Type</th>
+                            <th class="d-none">Learner Type</th>
                         @endif
                         <th>Course</th>
                         <th>Date</th>
@@ -136,7 +136,6 @@
                     data: res.data,
                     columns: [
                         { data: 'user_id', title: 'Learner' },
-                        ...(!isManager ? [{ data: 'learner_type', title: 'Learner Type' }] : []),
                         { data: 'course.title', title: 'Course' },
                         { data: 'created_at', title: 'Date' },
                         { data: 'duration', title: 'Duration' },
@@ -208,7 +207,7 @@
                 data: 'user_id',
                 name: 'user_id',
             },
-            ...(!isManager ? [{ data: 'learner_type', name: 'learner_type' }] : []),
+            ...(!isManager ? [{ data: 'learner_type', name: 'learner_type', visible: false }] : []),
             {
                 data: 'course.title',
                 name: 'course.title',

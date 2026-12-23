@@ -1885,7 +1885,7 @@
                 <div class="modal-body">
                         @csrf
                         <input type="hidden" name="learner_id" id="learner_id">
-                        <div class="mb-3">
+                        <div class="mb-3 d-none">
 
                             {{-- @if (auth()->user()->hasRole('manager')) style="visibility:hidden;height:0;" @endif --}}
                             <div class="status-radio">
@@ -3391,11 +3391,7 @@
                     var headingId = 'manualCertHeading_' + learner.id;
                     var name = escapeHtmlText(learner.name || '');
                     var typeText = learner.learner_type_text || '';
-                    var typeBadge = typeText ?
-                        '<div class="learner-type"><span class="badge ' +
-                        escapeHtmlText(typeText.toLowerCase()) + '">' +
-                        escapeHtmlText(typeText) + '</span></div>' :
-                        '';
+                    var typeBadge = '';
                     var isHourly = Number(learner.learner_type) === 2;
                     var contactRaw = isHourly ? (learner.payroll_id || '') : (learner.email || '');
                     var contact = escapeHtmlText(contactRaw);
@@ -5918,10 +5914,6 @@
                 ignore: "#inline_company_name, #company_select",
                 rules: {
                     payroll_id: {
-                        required: function() {
-                            return $("#learneraddForm input[name=learner_type]:checked").val() >
-                                0; // Required only if learner_id is empty
-                        },
                         minlength: 6,
                         remote: {
                             url: "{{ route('check-payroll_id') }}", // Update this with your route to check email existence
@@ -5994,7 +5986,6 @@
                 },
                 messages: {
                     payroll_id: {
-                        required: "The Payroll ID field is required",
                         remote: "Payroll ID is already taken",
                         minlength: "The minimum allowed length is 6 digits",
                     },

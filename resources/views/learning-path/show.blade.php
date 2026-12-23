@@ -34,7 +34,7 @@
                 <thead>
                     <tr>
                         <th>Learner</th>
-                            <th>Learner Type</th>
+                            <th class="d-none">Learner Type</th>
                             <th>Company</th>
                         <th>Status</th>
                         <th>Duration</th>
@@ -134,7 +134,6 @@
                     data: res.data,
                     columns: [
                         { data: 'user_id', title: 'Learner' },
-                        { data: 'learner_type', title: 'Learner Type' },
                         { data: 'company', title: 'Company' },
                         { data: 'status_2', title: 'Status' },
                         { data: 'duration', title: 'Duration' },
@@ -206,7 +205,7 @@
                 data: 'user_id',
                 name: 'user_id',
             },
-            { data: 'learner_type', name: 'learner_type' },
+            { data: 'learner_type', name: 'learner_type', visible: false },
             { data: 'company', name: 'company' },
       
             {

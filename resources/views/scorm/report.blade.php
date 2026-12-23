@@ -138,7 +138,8 @@
             },
             { 
                 data: 'learner_type', 
-                name: 'learner_type' 
+                name: 'learner_type',
+                visible: false
             },
              { 
                 data: 'company', 
@@ -225,7 +226,7 @@
                 name: 'email',
                 searchable: true
             },
-            { data: 'learner_type', name: 'learner_type' },
+            { data: 'learner_type', name: 'learner_type', visible: false },
                 { data: 'company', name: 'company' },
          
       
@@ -479,7 +480,6 @@
                                 title: 'Name'
                             },
                             // exclude learner_type if role is Manager
-                            { data: 'learner_type', title: 'Learner Type' },
                             { data: 'company', title: 'Company' },
                             {
                                 data: 'course.title',

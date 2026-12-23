@@ -4,7 +4,7 @@
             <thead>
                 <tr>
                     <th>Learner</th>
-                    <th>Learner Type</th>
+                    <th class="d-none">Learner Type</th>
                     <th>Company</th>
                     <th>Course</th>
                     <th>Date</th>

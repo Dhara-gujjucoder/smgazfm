@@ -108,8 +108,10 @@ class LearnerController extends Controller
 
     public function get_rooms($id)
     {
-        $rooms = Department::where('primary_location_id', $id)
+        $siteIds = User::parseIdList($id);
+        $rooms = Department::whereIn('primary_location_id', $siteIds ?: [0])
             ->where('status', 1)
+            ->orderBy('title')
             ->get();
 
         return response()->json($rooms);
@@ -155,6 +157,10 @@ class LearnerController extends Controller
         $emailProvided = !empty($request->email);
         $passwordProvided = !empty($request->password);
 
+        $request->merge([
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
+        ]);
+
         $request->validate([
             'payroll_id' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
@@ -178,7 +184,7 @@ class LearnerController extends Controller
         $plainPassword = ($isHourly && !$passwordProvided) ? Str::random(12) : $request->password;
 
         $user = User::create([
-            'payroll_id' => $request->payroll_id,
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
             'user_msha_id' => $request->user_msha_id,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -188,8 +194,8 @@ class LearnerController extends Controller
             'password' => Hash::make($plainPassword),
             'status' => $request->status,
             'learner_type' => $request->learner_type,
-            'primary_location_id' => $request->primary_location_id,
-            'dept_id' => $request->dept_id,
+            'primary_location_id' => User::implodeIdList($request->primary_location_id),
+            'dept_id' => User::implodeIdList($request->dept_id),
             'job_title' => $request->job_title ?? '',
             'profile_path' => $request->hasFile('profile_photo')
                 ? storeImage($request->file('profile_photo'), 'learner-avatars', 'learner_' . time())
@@ -579,7 +585,11 @@ class LearnerController extends Controller
     public function edit(User $learner)
     {
         $learner->load('groups', 'categories', 'company');
-        return response()->json($learner);
+        $payload = $learner->toArray();
+        $payload['site_ids'] = $learner->siteIdList();
+        $payload['department_ids'] = $learner->departmentIdList();
+
+        return response()->json($payload);
     }
 
     /**
@@ -587,8 +597,12 @@ class LearnerController extends Controller
      */
     public function update(Request $request, User $learner)
     {
+        $request->merge([
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
+        ]);
+
         $request->validate([
-            // 'payroll_id' => 'required|string|max:255',
+            'payroll_id' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $learner->id,
@@ -597,7 +611,7 @@ class LearnerController extends Controller
         ]);
 
         $updateData = [
-            'payroll_id' => $request->payroll_id,
+            'payroll_id' => $request->filled('payroll_id') ? $request->payroll_id : null,
             'user_msha_id' => $request->user_msha_id,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -606,8 +620,8 @@ class LearnerController extends Controller
             'phone' => $request->phone,
             'password' => $request->password ? bcrypt($request->password) : $learner->password,
             'status' => $request->status,
-            'primary_location_id' => $request->primary_location_id,
-            'dept_id' => $request->dept_id,
+            'primary_location_id' => User::implodeIdList($request->primary_location_id),
+            'dept_id' => User::implodeIdList($request->dept_id),
             'job_title' => $request->job_title ?? '',
             'learner_type' => $request->learner_type,
             // 'company_id' => $request->learner_type != 1 ? $request->company_id : null,

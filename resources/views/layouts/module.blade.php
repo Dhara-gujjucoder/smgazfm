@@ -46,6 +46,12 @@
         } catch (e) {}
     </script>
 
+    <style>
+        .learner-type,
+        .filter_learner_type {
+            display: none !important;
+        }
+    </style>
     @yield('custom_style')
 </head>
 

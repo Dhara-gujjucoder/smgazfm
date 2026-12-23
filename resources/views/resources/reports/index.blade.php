@@ -73,6 +73,7 @@
                         <input type="search" class="dt-input form-control" id="search" name="search"
                             placeholder="Search user" aria-controls="course" onkeyup="searchDocuments()">
                     </div>
+                    <div class="d-none">
                     <select id="" name="learner_type" class="select2" onchange="loadDocuments()" tabindex="-1"
                         aria-hidden="true">
                         <option value="all">Select Type</option>
@@ -80,6 +81,7 @@
                         <option value="0">External Contractors </option>
                         <option value="3">Internal Contractors</option>
                     </select>
+                    </div>
                     {{-- <select id="" name="course_id" class="select2" onchange="loadDocuments()" tabindex="-1"
                         aria-hidden="true">
                         <option value="0">Select User</option>

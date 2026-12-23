@@ -117,7 +117,7 @@
                     </div>
                 </div>
 
-                <div class="form-setting">
+                <div class="form-setting d-none">
                     <label>Course(s) For External Contractors</label>
                     <div id="course_for_contractors" class="course_for_contractor">
                         <select class="form-control select2" name="course_id[]" id="course_id"
@@ -1585,8 +1585,7 @@
                     maxlength: 255,
                 },
                 'course_id[]': {
-                    required: true,
-                    minlength: 1
+                    required: false
                 },
                 color_code: {
                     required: {

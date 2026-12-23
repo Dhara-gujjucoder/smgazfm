@@ -404,8 +404,7 @@
         <div class="learner-pro-rep">
             <h2>Learner Progress Detailed Report</h2>
             <div class="note-box">
-                Filters applied: {{ $filter_date_range }} • Company: {{ $filter_company_name }} • Learner Type:
-                {{ $filter_learner_type }}
+                Filters applied: {{ $filter_date_range }} • Company: {{ $filter_company_name }}
             </div>
             <div class="lear-prog-table">
                 <table>
@@ -471,7 +470,7 @@
                 </div>
                 <div class="multy-chart-sec">
                     <div class="chart-main-title">
-                        <h3 class="chart-title">Average Spent Time by Learner Type</h3>
+                        <h3 class="chart-title d-none">Average Spent Time by Learner Type</h3>
                         <p class="chart-sub">Compare learning efficiency across different learner types</p>
                     </div>
                     <div class="chart-col learner-chart-2">

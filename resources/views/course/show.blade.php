@@ -62,7 +62,7 @@
                         <thead>
                             <tr>
                                 <th>Learner </th>
-                                <th>Learner Type</th>
+                                <th class="d-none">Learner Type</th>
                                 <th>Company</th>
                                 <th>Status </th>
                                 <th>Duration </th>
@@ -161,7 +161,8 @@
             // },
             {
                 data: 'learner_type',
-                name: 'learner_type'
+                name: 'learner_type',
+                visible: false
             },
             {
                 data: 'company',
@@ -270,10 +271,6 @@
                         {
                             data: 'email',
                             title: 'Email'
-                        },
-                        {
-                            data: 'learner_type',
-                            title: 'Learner Type'
                         },
                         {
                             data: 'company',

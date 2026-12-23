@@ -40,7 +40,7 @@
                     $learnerTypes = explode(',', $document->learner_type);
                 @endphp
                 <div class="document-stats new-status-boxbg">
-                    <div class="e-c-count">
+                    <div class="e-c-count d-none">
                         <span class="stat-label">Shared with:</span>
                         @if (in_array('1', $learnerTypes))
                             <span class="badge employee">Salaried Employee ({{ $totalEmployee }})</span>

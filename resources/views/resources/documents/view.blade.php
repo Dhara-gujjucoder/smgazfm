@@ -192,6 +192,7 @@
                     </div>
 
                     @if (count($learnerTypeArr) > 1)
+                        <div class="d-none">
                         <select id="learner_type_search" name="learner_type_search" class="select2"
                             onchange="loadDocuments()" tabindex="-1" aria-hidden="true">
                             <option value="all">All Type</option>
@@ -205,6 +206,7 @@
                                 <option value="3">Internal Contractor</option>
                             @endif
                         </select>
+                        </div>
                     @endif
                 </div>
             </form>

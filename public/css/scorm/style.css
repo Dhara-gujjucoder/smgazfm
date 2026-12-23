@@ -47,17 +47,22 @@ body {
 
 .header-logo {
 	flex-shrink: 0;
-	width: 215px;
+	width: 200px;
+	height: 46px;
 	margin-left: -15px;
 	margin-bottom: -1px;
 	padding: 5px 15px;
 	background: var(--primary-color);
+	display: flex;
 }
 
 .header-logo img {
-	height: 40px;
+	height: 100%;
 	max-width: 100%;
 	object-fit: contain;
+	background: #f4f7fb;
+   border-radius: 7px;
+	margin: auto;
 }
 
 .header-right-user-det {

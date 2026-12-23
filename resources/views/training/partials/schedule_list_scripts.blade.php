@@ -859,10 +859,6 @@
                  ignore: "#inline_company_name, #company_select",
                  rules: {
                      payroll_id: {
-                         required: function() {
-                             return $("#learnerForm input[name=learner_type]:checked").val() >
-                                 0; // Required only if learner_id is empty
-                         },
                          minlength: 6,
                          remote: {
                              url: "{{ route('check-payroll_id') }}", // Update this with your route to check email existence
@@ -935,7 +931,6 @@
                  },
                  messages: {
                      payroll_id: {
-                         required: "The Payroll ID field is required",
                          remote: "Payroll ID is already taken",
                          minlength: "The minimum allowed length is 6 digits",
                      },

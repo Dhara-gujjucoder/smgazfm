@@ -68,7 +68,7 @@
                     </select>
                 </div>
 
-                <div class="all-filter-group filter_learner_type">
+                <div class="all-filter-group filter_learner_type d-none">
                     <label><i class="ti ti-adjustments"></i> Filter by Type</label>
                     <select name="filter_learner_type[]" id="filter_learner_type" class="form-control select2"
                         onchange="applyFilters()" data-placeholder="Select Type">
@@ -172,7 +172,7 @@
                                         <th scope="col" hidden>{{ __('Id') }}</th>
                                         <th scope="col">{{ __('Name') }}</th>
                                         <th scope="col">{{ __('Email') }}</th>
-                                        <th scope="col">{{ __('Learner Type') }}</th>
+                                        <th scope="col" class="d-none">{{ __('Learner Type') }}</th>
                                         <th scope="col">{{ __('Job Title') }}</th>
                                         <th scope="col">{{ __('Site') }}</th>
                                         <th scope="col">{{ __('Department') }}</th>
@@ -215,9 +215,7 @@
                         <div class="modal-body">
                             @csrf
                             <input type="hidden" name="learner_id" id="learner_id">
-                            <div class="mb-3">
-
-                                {{-- @if (auth()->user()->hasRole('manager')) style="visibility:hidden;height:0;" @endif --}}
+                            <div class="mb-3 d-none" id="learnerTypeSelector">
                                 <div class="status-radio">
                                     <div class="form-check radio-div">
                                         <input type="radio" name="learner_type" value="1" id="chkEmployee"
@@ -285,9 +283,8 @@
                                 <div class="mb-3 category">
                                     <label class="form-label">Site: <span class="site-dept-job-required">*</span></label>
                                     <button type="button" id="clearSiteBtn" class="btn btn-secondary btn-sm">Clear</button>
-                                    <select class="form-control select2" name="primary_location_id"
-                                        id="primaryLocationId" data-placeholder="Select Site">
-                                        <option value="">Select Site</option>
+                                    <select class="form-control select2" name="primary_location_id[]"
+                                        id="primaryLocationId" data-placeholder="Select Site" multiple>
                                         @foreach ($sites as $parent)
                                             <option value="{{ $parent->id }}">{{ $parent->title }}</option>
                                         @endforeach
@@ -296,9 +293,8 @@
                                 <div class="mb-3 category">
                                     <label class="form-label">Department: <span class="site-dept-job-required">*</span></label>
                                     <button type="button" id="clearDepartmentBtn" class="btn btn-secondary btn-sm">Clear</button>
-                                    <select class="form-control select2" name="dept_id" id="deptId"
-                                        data-placeholder="Select Department">
-                                        <option value="">All Department</option>
+                                    <select class="form-control select2" name="dept_id[]" id="deptId"
+                                        data-placeholder="Select Department" multiple>
                                     </select>
                                 </div>
 
@@ -715,8 +711,9 @@
             {
                 data: 'learner_type',
                 name: 'learner_type',
-                searchable: true,
-                orderable: false
+                searchable: false,
+                orderable: false,
+                visible: false
             },
             {
                 data: 'job_title',
@@ -930,10 +927,6 @@
                             title: 'Email'
                         },
                         {
-                            data: 'learner_type',
-                            title: 'Learner Type'
-                        },
-                        {
                             data: 'job_title',
                             title: 'Job Title',
                         },
@@ -1057,10 +1050,6 @@
             ignore: "#inline_company_name, #company_select",
             rules: {
                 payroll_id: {
-                    required: function() {
-                        return $("#learnerForm input[name=learner_type]:checked").val() >
-                            0; // Required only if learner_id is empty
-                    },
                     minlength: 6,
                     remote: {
                         url: "{{ route('check-payroll_id') }}", // Update this with your route to check email existence
@@ -1119,14 +1108,14 @@
                     maxlength: 255
                 },
 
-                primary_location_id: {
+                'primary_location_id[]': {
                     required: function() {
                         let type = $('input[name="learner_type"]:checked').val();
                         return type == 1 || type == 2;
                     }
                 },
 
-                dept_id: {
+                'dept_id[]': {
                     required: function() {
                         let type = $('input[name="learner_type"]:checked').val();
                         return type == 1 || type == 2;
@@ -1176,7 +1165,6 @@
             },
             messages: {
                 payroll_id: {
-                    required: "The Payroll ID field is required",
                     remote: "Payroll ID is already taken",
                     minlength: "The minimum allowed length is 6 digits",
                 },
@@ -1194,10 +1182,10 @@
                     remote: "Email is already taken",
                     maxlength: "Maximum length is 255 characters"
                 },
-                primary_location_id: {
+                'primary_location_id[]': {
                     required: "Please select a Site"
                 },
-                dept_id: {
+                'dept_id[]': {
                     required: "Please select a Department"
                 },
                 job_title: {
@@ -1329,10 +1317,16 @@
 
 
                 /*** SET PARENT (Site) ***/
-                $('#primaryLocationId').val(user.primary_location_id).trigger('change');
+                let selectedSites = user.site_ids && user.site_ids.length
+                    ? user.site_ids
+                    : String(user.primary_location_id || '').split(',').filter(Boolean);
+                let selectedDepartments = user.department_ids && user.department_ids.length
+                    ? user.department_ids
+                    : String(user.dept_id || '').split(',').filter(Boolean);
+                $('#primaryLocationId').val(selectedSites).trigger('change.select2');
 
                 /*** LOAD CHILD (Room) + SELECT ***/
-                loadRooms(user.primary_location_id, user.dept_id);
+                loadRooms(selectedSites, selectedDepartments);
 
 
                 let selectedCompany = user.company ? user.company.id : '';
@@ -1501,11 +1495,13 @@
             $('#PFUploadPhoto').val('');
             $('#uploadzip-conv-browser img').attr('src', "");
             $('#learnerForm').find(".is-invalid").removeClass("is-invalid");
+            $('input[name="learner_type"][value="1"]').prop('checked', true);
             $('input[name="learner_type"]:checked').trigger('change');
             $("#new-company-inline").hide();
             $("#showAddCompanyInput").show();
             $(".deactive_date").hide().html('');
-            $("#deptId").html('<option value="">Select Department</option>').trigger('change');
+            $("#deptId").html('').val(null).trigger('change');
+            $('#primaryLocationId').val(null).trigger('change.select2');
             loadCompanies();
 
             $('#adminModal').modal('show');
@@ -1562,11 +1558,11 @@
     }
 
     $('#clearSiteBtn').on('click', function() {
-        $('#primaryLocationId').val('').trigger('change');
+        $('#primaryLocationId').val(null).trigger('change');
     });
 
     $('#clearDepartmentBtn').on('click', function() {
-        $('#deptId').val('').trigger('change');
+        $('#deptId').val(null).trigger('change');
     });
 
     $('#clearCompanyBtn').on('click', function() {
@@ -1671,10 +1667,10 @@
                 togglePasswordRequired(learnerType);
                 toggleSiteDeptJobRequired(false);
                 // Clear Site
-                $('#primaryLocationId').val('').trigger('change');
+                $('#primaryLocationId').val(null).trigger('change');
 
                 // Clear Room
-                $('#deptId').html('<option value="">Select Department</option>').trigger('change');
+                $('#deptId').html('').val(null).trigger('change');
             }
         });
 
@@ -2426,30 +2422,53 @@
     /******* load rooms *******/
     $('#primaryLocationId').on('change', function() {
         let parentId = $(this).val();
-        loadRooms(parentId);
+        loadRooms(parentId, $(this).data('keep-departments') || '');
+        $(this).removeData('keep-departments');
     });
 
+    function normalizeIdList(value) {
+        if (Array.isArray(value)) {
+            return value.map(String).filter(function(id) {
+                return id && id !== 'all';
+            });
+        }
+        if (value === null || value === undefined || value === '' || value === 'all') {
+            return [];
+        }
+        return String(value).split(',').map(function(id) {
+            return id.trim();
+        }).filter(function(id) {
+            return id && id !== 'all';
+        });
+    }
+
     function loadRooms(parentId, selectedRoom = '', target = '#deptId') {
-        if (parentId) {
+        let parentIds = normalizeIdList(parentId);
+        let selectedIds = normalizeIdList(selectedRoom);
+        if (!selectedIds.length && target === '#deptId') {
+            selectedIds = normalizeIdList($(target).val());
+        }
+
+        if (parentIds.length) {
             $.ajax({
-                url: "{{ route('get.rooms', ':id') }}".replace(':id', parentId),
+                url: "{{ route('get.rooms', ':id') }}".replace(':id', parentIds.join(',')),
                 type: 'GET',
                 success: function(data) {
-                    let html = '<option value="">Select Department</option>';
+                    let html = target === '#filter_room' ? '<option value="all">All Department</option>' : '';
                     if (data.length > 0) {
                         $.each(data, function(key, value) {
-                            let selected = (value.id == selectedRoom) ? 'selected' : '';
+                            let selected = selectedIds.indexOf(String(value.id)) !== -1 ? 'selected' : '';
                             html +=
                                 `<option value="${value.id}" ${selected}>${value.title}</option>`;
                         });
-                    } else {
-                        html += '<option value="">No Department Found</option>';
                     }
-                    $(target).html(html).trigger('change');
+                    $(target).html(html).val(target === '#filter_room' ? 'all' : selectedIds).trigger('change');
                 }
             });
+        } else if (target === '#filter_room') {
+            $(target).html('<option value="all">All Department</option>').trigger('change');
         } else {
-            $(target).html('<option value="">Select Department</option>').trigger('change');
+            $(target).html('').val(null).trigger('change');
         }
     }
 

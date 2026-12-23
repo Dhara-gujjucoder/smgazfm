@@ -114,10 +114,9 @@
                             @endforeach
                         </select>
                     </div>
-                    {{-- <div id="groupsDiv" style="visibility: hidden;opacity:0;"> --}}
-                    <div id="groupsDiv" style="display: none;">
+                    <div id="groupsDiv">
                         <div class="mb-3">
-                            <label for="groups">Groups<span>*</span></label>
+                            <label for="groups">Groups<span class="groups-required-asterisk" style="display: none;">*</span></label>
                             <select id="groups" name="groups[]" class="form-control select2" multiple>
                                 @foreach ($groups as $group)
                                     <option value="{{ $group->id }}">{{ $group->name }}</option>
@@ -140,10 +139,6 @@
                         <label>Confirm Password: <span class="re-password-asterisk">*</span></label>
                         <input type="password" name="password_confirmation" class="form-control"
                             placeholder="Re-enter Password" autocomplete="off">
-                    </div>
-                    <div class="mb-3">
-                        <label>MSHA ID:</label>
-                        <input type="text" name="user_msha_id" class="form-control" placeholder="Enter MSHA ID">
                     </div>
                     <!-- <div class="mb-3 userprofileuploadphoto form-input-icon browserbox mb-3">
                         <div id="Profileupload-Photo" class="file-img-prev"><img src="{{ asset('images/avatar.png') }}" alt=""></div>
@@ -577,7 +572,6 @@
             },
             messages: {
                  payroll_id: {
-                    required: "The Payroll ID field is required",
                     remote: "Payroll ID is already taken",
                     minlength: "The minimum allowed length is 6 digits",
                 },
@@ -691,11 +685,9 @@
 
         function toggleGroupsDropdown() {
             const selectedRoles = $('#roles').val() || [];
-            if (selectedRoles.includes('manager')) {
-                $('#groupsDiv').show();
-            } else {
-                $('#groupsDiv').hide();
-            }
+            const isManager = selectedRoles.includes('manager');
+            $('#groupsDiv').show();
+            $('.groups-required-asterisk').toggle(isManager);
         }
 
         // Run on page load in case "manager" is pre-selected
@@ -728,11 +720,13 @@
             $('#submitBtn').text('Create');
             $('#adminForm')[0].reset();
             $('input[name="user_id"]').val('');
+            $('select[name="groups[]"]').val(null).trigger('change');
             validator.resetForm();
             $('.closephoto').show();
             $('#PFUploadPhoto').val('');
             $('#uploadzip-conv-browser img').attr('src', "");
             $('#adminForm').find(".is-invalid").removeClass("is-invalid");
+            toggleGroupsDropdown();
             $('#adminModal').modal('show');
         });
 
@@ -747,7 +741,6 @@
                 $('#submitBtn').text('Update');
                 $('input[name="user_id"]').val(user.id);
                 $('input[name="payroll_id"]').val(user.payroll_id);
-                $('input[name="user_msha_id"]').val(user.user_msha_id);
                 $('input[name="first_name"]').val(user.first_name);
                 $('input[name="last_name"]').val(user.last_name);
                 $('input[name="email"]').val(user.email);
@@ -755,7 +748,7 @@
                 let selectedRoles = user.roles.map(role => role.name);
                 $('select[name="role"]').val(selectedRoles);
                 let selectedGroups = user.group_managers.map(group => group.id);
-                $('select[name="groups[]"]').val(selectedGroups);
+                $('select[name="groups[]"]').val(selectedGroups).trigger('change');
                 $('input[name="status"][value="' + user.status + '"]').prop('checked', true);
                 $('#PFUploadPhoto').val('');
 
@@ -840,11 +833,10 @@
             html: `
                 <p class="mb-3 text-start">Move <strong>${name}</strong> to a learner role.</p>
                 <p class="mb-3 text-start">Activity history will be kept.</p>
-                <div class="mb-3 text-start">
+                <div class="mb-3 text-start d-none">
                     <label class="form-label">Learner Type: <span class="text-danger">*</span></label>
                     <select id="swal-move-learner-type" class="form-select">
-                        <option value="">Select Learner Type</option>
-                        <option value="1">Salaried Employees</option>
+                        <option value="1" selected>Salaried Employees</option>
                         <option value="0">External Contractors</option>
                         <option value="2">Hourly Employees</option>
                         <option value="3">Internal Contractors</option>
