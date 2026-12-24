@@ -118,9 +118,11 @@
                 </div>
                 <div class="form-setting" id="disable_email"
                     style="display: {{ $email_settings->email_disable == 1 ? 'block' : 'none' }};">
-                    <div class="mb-2 note-box">Note: When notifications are disabled, portal emails will not be sent.</div>
-                    <input type="hidden" name="mail_redirect_to"
+                    <div class="mb-2 note-box">Note: When notifications are disabled, all portal emails will be redirected to the email address below.</div>
+                    <label>Redirect Email: <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" name="mail_redirect_to"
                         value="{{ $email_settings->mail_redirect_to }}" />
+                    <div class="note-box">Note: Enter multiple email addresses separated by commas.</div>
                 </div>
                 <div class="form-setting mb-0 d-flex justify-content-end">
                     <button type="submit" class="table-sm-btn big-btn bluebg">Save Changes</button>
@@ -273,7 +275,10 @@
                 maxlength: 255,
             },
             mail_redirect_to: {
-                required: false,
+                required: function() {
+                    return $('input[name="email_disable"]').val() == '1';
+                },
+                multiemail: true,
                 maxlength: 255,
             }
         },
