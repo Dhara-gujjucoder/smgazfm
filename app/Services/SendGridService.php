@@ -26,8 +26,25 @@ class SendGridService
         $email->setSubject($subject);
         // $email->addTo($to);
         $smtpSetting = EmailCredSettings::first();
-        if ($smtpSetting->email_disable == 1) {
-            $to = array_filter(array_map('trim', explode(',', $smtpSetting->mail_redirect_to)));
+        if ($smtpSetting && (int) $smtpSetting->email_disable === 1) {
+            Log::info('Email sending is disabled. Skipped subject: ' . $subject);
+            if ((int) $smtpSetting->smtp === 1) {
+                return response()->json([
+                    'status' => 'disabled',
+                ]);
+            }
+
+            return new class {
+                public function statusCode()
+                {
+                    return 202;
+                }
+
+                public function body()
+                {
+                    return 'Email sending is disabled';
+                }
+            };
         }
         // Handle multiple recipients
         if (is_array($to)) {

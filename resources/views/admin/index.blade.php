@@ -14,6 +14,36 @@
                             <i class="ti ti-plus"></i> {{ __('Add New Admin') }}
                         </button>
                     @endcan
+                    <div class="all-filter-group">
+                        <label><i class="ti ti-adjustments"></i> Filter by Group</label>
+                        <select name="filter_group[]" id="filter_group" class="form-control select2"
+                            onchange="applyFilters()" data-placeholder="Select Groups">
+                            <option value="0">All groups</option>
+                            @foreach ($groups as $group)
+                                <option value="{{ $group->id }}">{{ $group->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="all-filter-group">
+                        <label><i class="ti ti-adjustments"></i> Filter by Site</label>
+                        <select name="filter_site[]" id="filter_site" class="form-control select2" onchange="applyFilters()"
+                            data-placeholder="Select Site">
+                            <option value="all">All Sites</option>
+                            @foreach ($sites as $site)
+                                <option value="{{ $site->id }}">{{ $site->title }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="all-filter-group">
+                        <label><i class="ti ti-adjustments"></i> Filter by Department</label>
+                        <select name="filter_room[]" id="filter_room" class="form-control select2" onchange="applyFilters()"
+                            data-placeholder="Select Department">
+                            <option value="all">All Department</option>
+                            @foreach ($rooms as $room)
+                                <option value="{{ $room->id }}">{{ $room->title }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="fil-right-col">
@@ -64,7 +94,7 @@
 
 <!--  Single Modal for Add & Edit -->
 <!-- leader-det-popup -->
-<div class="modal fade" id="adminModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal fade addlearner-popup" id="adminModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
             <form id="adminForm">
@@ -116,13 +146,31 @@
                     </div>
                     <div id="groupsDiv">
                         <div class="mb-3">
-                            <label for="groups">Groups<span class="groups-required-asterisk" style="display: none;">*</span></label>
-                            <select id="groups" name="groups[]" class="form-control select2" multiple>
+                            <label for="groups">Groups <span>*</span></label>
+                            <select id="groups" name="groups[]" class="form-control select2" multiple
+                                data-placeholder="Select Groups">
                                 @foreach ($groups as $group)
                                     <option value="{{ $group->id }}">{{ $group->name }}</option>
                                 @endforeach
                             </select>
                         </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Site: <span>*</span></label>
+                        <button type="button" id="clearSiteBtn" class="btn btn-secondary btn-sm">Clear</button>
+                        <select class="form-control select2" name="primary_location_id[]" id="primaryLocationId"
+                            data-placeholder="Select Site" multiple>
+                            @foreach ($sites as $site)
+                                <option value="{{ $site->id }}">{{ $site->title }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Department: <span>*</span></label>
+                        <button type="button" id="clearDepartmentBtn" class="btn btn-secondary btn-sm">Clear</button>
+                        <select class="form-control select2" name="dept_id[]" id="deptId"
+                            data-placeholder="Select Department" multiple>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label>Phone:</label>
@@ -212,7 +260,14 @@
         deferRender: true, // Prevents unnecessary DOM rendering
         processing: true,
         serverSide: true,
-        ajax: "{{ route('users.index') }}",
+        ajax: {
+            url: "{{ route('users.index') }}",
+            data: function(d) {
+                d.group_ids = $('select[name="filter_group[]"]').val();
+                d.filter_site = $('select[name="filter_site[]"]').val();
+                d.filter_room = $('select[name="filter_room[]"]').val();
+            }
+        },
         columns: [{
                 data: 'name',
                 name: 'name',
@@ -535,13 +590,13 @@
                     required: true
                 },
                 'groups[]': {
-                    required: function() {
-                        // get selected roles as an array (from multi-select)
-                        let roles = $("#roles").val() || [];
-                        console.log(roles);
-                        // if Manager is selected → groups required
-                        return roles.includes("manager");
-                    }
+                    required: true
+                },
+                'primary_location_id[]': {
+                    required: true
+                },
+                'dept_id[]': {
+                    required: true
                 },
                 password: {
                     required: function() {
@@ -594,6 +649,12 @@
                 },
                 'groups[]': {
                     required: "The Groups field is required"
+                },
+                'primary_location_id[]': {
+                    required: "Please select a Site"
+                },
+                'dept_id[]': {
+                    required: "Please select a Department"
                 },
                 role: {
                     required: "The Role field is required"
@@ -684,17 +745,10 @@
         });
 
         function toggleGroupsDropdown() {
-            const selectedRoles = $('#roles').val() || [];
-            const isManager = selectedRoles.includes('manager');
             $('#groupsDiv').show();
-            $('.groups-required-asterisk').toggle(isManager);
         }
 
-        // Run on page load in case "manager" is pre-selected
         toggleGroupsDropdown();
-
-        // Run whenever roles change
-        $('#roles').on('change', toggleGroupsDropdown);
 
         $("#PFUploadPhoto").change(function() {
             if ($("#adminForm").validate().element(this)) showPreview(this);
@@ -721,6 +775,8 @@
             $('#adminForm')[0].reset();
             $('input[name="user_id"]').val('');
             $('select[name="groups[]"]').val(null).trigger('change');
+            $('#primaryLocationId').val(null).trigger('change');
+            $('#deptId').html('').val(null).trigger('change');
             validator.resetForm();
             $('.closephoto').show();
             $('#PFUploadPhoto').val('');
@@ -749,6 +805,14 @@
                 $('select[name="role"]').val(selectedRoles);
                 let selectedGroups = user.group_managers.map(group => group.id);
                 $('select[name="groups[]"]').val(selectedGroups).trigger('change');
+                let selectedSites = user.site_ids && user.site_ids.length
+                    ? user.site_ids
+                    : String(user.primary_location_id || '').split(',').filter(Boolean);
+                let selectedDepartments = user.department_ids && user.department_ids.length
+                    ? user.department_ids
+                    : String(user.dept_id || '').split(',').filter(Boolean);
+                $('#primaryLocationId').val(selectedSites).trigger('change.select2');
+                loadRooms(selectedSites, selectedDepartments);
                 $('input[name="status"][value="' + user.status + '"]').prop('checked', true);
                 $('#PFUploadPhoto').val('');
 
@@ -1011,6 +1075,80 @@
                 show_error(response.message);
             }
         });
+    });
+
+    function applyFilters() {
+        users_table.ajax.reload();
+    }
+
+    function normalizeIdList(value) {
+        if (Array.isArray(value)) {
+            return value.map(String).filter(function(id) {
+                return id && id !== 'all';
+            });
+        }
+        if (value === null || value === undefined || value === '' || value === 'all') {
+            return [];
+        }
+        return String(value).split(',').map(function(id) {
+            return id.trim();
+        }).filter(function(id) {
+            return id && id !== 'all';
+        });
+    }
+
+    function loadRooms(parentId, selectedRoom = '', target = '#deptId') {
+        let parentIds = normalizeIdList(parentId);
+        let selectedIds = normalizeIdList(selectedRoom);
+        if (!selectedIds.length && target === '#deptId') {
+            selectedIds = normalizeIdList($(target).val());
+        }
+
+        if (parentIds.length) {
+            $.ajax({
+                url: "{{ route('get.rooms', ':id') }}".replace(':id', parentIds.join(',')),
+                type: 'GET',
+                success: function(data) {
+                    let html = target === '#filter_room' ? '<option value="all">All Department</option>' : '';
+                    if (data.length > 0) {
+                        $.each(data, function(key, value) {
+                            let selected = selectedIds.indexOf(String(value.id)) !== -1 ? 'selected' : '';
+                            html +=
+                                `<option value="${value.id}" ${selected}>${value.title}</option>`;
+                        });
+                    }
+                    $(target).html(html).val(target === '#filter_room' ? 'all' : selectedIds).trigger('change');
+                }
+            });
+        } else if (target === '#filter_room') {
+            $(target).html('<option value="all">All Department</option>').trigger('change');
+        } else {
+            $(target).html('').val(null).trigger('change');
+        }
+    }
+
+    $('#primaryLocationId').on('change', function() {
+        let parentId = $(this).val();
+        loadRooms(parentId, $(this).data('keep-departments') || '');
+        $(this).removeData('keep-departments');
+    });
+
+    $('#filter_site').on('change', function() {
+        let parentId = $(this).val();
+
+        if (parentId === 'all' || parentId === '') {
+            $('#filter_room').html('<option value="all">All Department</option>').trigger('change');
+        } else {
+            loadRooms(parentId, '', '#filter_room');
+        }
+    });
+
+    $('#clearSiteBtn').on('click', function() {
+        $('#primaryLocationId').val(null).trigger('change');
+    });
+
+    $('#clearDepartmentBtn').on('click', function() {
+        $('#deptId').val(null).trigger('change');
     });
 
     // $(".dataTables_filter").hide();

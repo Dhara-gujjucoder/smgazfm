@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Department;
+use App\Models\Group;
+use App\Models\TrainingLocation;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -114,6 +117,35 @@ class AdminUsersModuleTest extends TestCase
      */
     private function validUserPayload(array $overrides = []): array
     {
+        $groupId = Group::query()->value('id');
+        if (! $groupId) {
+            $groupId = Group::create([
+                'name' => 'Admin Test Group',
+                'status' => 1,
+                'created_by' => 1,
+            ])->id;
+        }
+
+        $siteId = TrainingLocation::query()->where('is_primary', 1)->value('id');
+        if (! $siteId) {
+            $siteId = TrainingLocation::create([
+                'title' => 'Admin Test Site',
+                'status' => 1,
+                'is_primary' => 1,
+                'created_by' => 1,
+            ])->id;
+        }
+
+        $departmentId = Department::query()->where('primary_location_id', $siteId)->value('id');
+        if (! $departmentId) {
+            $departmentId = Department::create([
+                'title' => 'Admin Test Department',
+                'status' => 1,
+                'primary_location_id' => $siteId,
+                'created_by' => 1,
+            ])->id;
+        }
+
         return array_merge([
             'first_name'            => 'Test',
             'last_name'             => 'User',
@@ -123,6 +155,9 @@ class AdminUsersModuleTest extends TestCase
             'password_confirmation' => 'secret123',
             'role'                  => 'admin',
             'status'                => 1,
+            'groups'                => [$groupId],
+            'primary_location_id'   => [$siteId],
+            'dept_id'               => [$departmentId],
         ], $overrides);
     }
 
@@ -326,6 +361,22 @@ class AdminUsersModuleTest extends TestCase
 
         $response->assertStatus(422);
         $response->assertJsonValidationErrors(['password']);
+    }
+
+    /**
+     * Store must reject an admin created without at least one group.
+     */
+    public function test_store_fails_without_groups(): void
+    {
+        $payload = $this->validUserPayload();
+        unset($payload['groups']);
+
+        $response = $this->actingAs($this->superAdmin)
+                         ->withHeaders(['Accept' => 'application/json'])
+                         ->post(route('users.store'), $payload);
+
+        $response->assertStatus(422);
+        $response->assertJsonValidationErrors(['groups']);
     }
 
     /**

@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Group;
 use App\Models\Course;
+use App\Models\Department;
+use App\Models\TrainingLocation;
 use App\Helpers\helper;
 use App\Models\Category;
 use App\Models\Document;
@@ -56,15 +58,31 @@ class UserController extends Controller
         $data['page_title'] = 'Admins';
         $data['roles'] = Role::whereIn('id', [1, 2, 6])->get();
         $data['groups'] = Group::active()->get();
+        $data['sites'] = TrainingLocation::where('status', 1)->where('is_primary', 1)->orderBy('title')->get();
+        $data['rooms'] = Department::where('status', 1)->orderBy('title')->get();
         if ($request->ajax()) {
-        //   dd($request->all());
-            $data = User::where('id', '!=', 1)->whereDoesntHave('roles', function ($q) {
-                $q->where('name', 'learner');
-            })->get();
+            $query = User::with('group_managers')
+                ->where('id', '!=', 1)
+                ->whereDoesntHave('roles', function ($q) {
+                    $q->where('name', 'learner');
+                });
 
-            // whereDoesntHave('roles', function ($q) {
-            //     $q->where('name', 'super_admin');
-            // })
+            $groupIds = User::parseIdList($request->group_ids);
+            if ($groupIds) {
+                $query->whereHas('group_managers', function ($q) use ($groupIds) {
+                    $q->whereIn('groups.id', $groupIds);
+                });
+            }
+
+            if (User::parseIdList($request->filter_site)) {
+                $query->whereMatchesAnyId('primary_location_id', $request->filter_site);
+            }
+
+            if (User::parseIdList($request->filter_room)) {
+                $query->whereMatchesAnyId('dept_id', $request->filter_room);
+            }
+
+            $data = $query->get();
             $filteredCount = $data->count();
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -231,8 +249,12 @@ class UserController extends Controller
             'email' => 'required|email|unique:users',
             'phone' => 'nullable|string|max:255',
             'password' => 'required|min:6|confirmed',
-            'groups' => 'nullable|array',
+            'groups' => 'required|array|min:1',
             'groups.*' => 'exists:groups,id',
+            'primary_location_id' => 'required|array|min:1',
+            'primary_location_id.*' => 'integer|exists:training_rooms_management,id',
+            'dept_id' => 'required|array|min:1',
+            'dept_id.*' => 'integer|exists:departments,id',
         ]);
 
         $user = User::create([
@@ -242,6 +264,8 @@ class UserController extends Controller
             'name' => trim($request->first_name . ' ' . $request->last_name),
             'email' => $request->email,
             'phone' => $request->phone,
+            'primary_location_id' => User::implodeIdList($request->primary_location_id),
+            'dept_id' => User::implodeIdList($request->dept_id),
             'password' => Hash::make($request->password),
             'profile_path' => $request->hasFile('profile_photo')
                 ? storeImage($request->file('profile_photo'), 'user-avatars', 'profile_' . time())
@@ -303,7 +327,11 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $user = User::with(['roles', 'group_managers'])->find($user->id);
-        return response()->json($user);
+        $payload = $user->toArray();
+        $payload['site_ids'] = $user->siteIdList();
+        $payload['department_ids'] = $user->departmentIdList();
+
+        return response()->json($payload);
         // return view('admin.edit', compact('user'));
     }
 
@@ -323,8 +351,12 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email,' . $user->id,
             'phone' => 'nullable|string|max:255',
             'password' => 'nullable|min:6|confirmed', // Password is optional
-            'groups' => 'nullable|array',
+            'groups' => 'required|array|min:1',
             'groups.*' => 'exists:groups,id',
+            'primary_location_id' => 'required|array|min:1',
+            'primary_location_id.*' => 'integer|exists:training_rooms_management,id',
+            'dept_id' => 'required|array|min:1',
+            'dept_id.*' => 'integer|exists:departments,id',
         ]);
 
         $updateData = [
@@ -334,6 +366,8 @@ class UserController extends Controller
             'name' => trim($request->first_name . ' ' . $request->last_name),
             'email' => $request->email,
             'phone' => $request->phone,
+            'primary_location_id' => User::implodeIdList($request->primary_location_id),
+            'dept_id' => User::implodeIdList($request->dept_id),
             'password' => $request->password ? bcrypt($request->password) : $user->password, // ✅ Only update if provided
             'status' => $request->status,
         ];
